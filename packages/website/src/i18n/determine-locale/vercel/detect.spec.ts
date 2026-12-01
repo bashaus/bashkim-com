@@ -2,7 +2,8 @@ import { geolocation } from "@vercel/functions";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Locale } from "../..";
+import { Locale } from "@/i18n/locale";
+
 import { detectLocaleFromVercel } from "./detect";
 
 vi.mock("@vercel/functions", () => ({

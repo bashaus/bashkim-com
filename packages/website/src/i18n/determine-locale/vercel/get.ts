@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 
-import { localeSchema } from "../..";
+import { localeSchema } from "@/i18n/locale";
 
 export const localeVercelHeaderName = "x-locale-vercel";
 

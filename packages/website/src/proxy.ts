@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { detectLocaleFromAcceptLanguage } from "./i18n/locale/source/accept-language/detect";
-import { localeAcceptLanguageHeaderName } from "./i18n/locale/source/accept-language/get";
-import { detectLocaleFromCookie } from "./i18n/locale/source/cookie/detect";
-import { localeCookieHeaderName } from "./i18n/locale/source/cookie/get";
-import { detectLocaleFromPath } from "./i18n/locale/source/path/detect";
-import { localePathHeaderName } from "./i18n/locale/source/path/get";
-import { detectLocaleFromVercel } from "./i18n/locale/source/vercel/detect";
-import { localeVercelHeaderName } from "./i18n/locale/source/vercel/get";
+import { detectLocaleFromAcceptLanguage } from "./i18n/determine-locale/accept-language/detect";
+import { localeAcceptLanguageHeaderName } from "./i18n/determine-locale/accept-language/get";
+import { detectLocaleFromCookie } from "./i18n/determine-locale/cookie/detect";
+import { localeCookieHeaderName } from "./i18n/determine-locale/cookie/get";
+import { detectLocaleFromPath } from "./i18n/determine-locale/path/detect";
+import { localePathHeaderName } from "./i18n/determine-locale/path/get";
+import { detectLocaleFromVercel } from "./i18n/determine-locale/vercel/detect";
+import { localeVercelHeaderName } from "./i18n/determine-locale/vercel/get";
 
 export async function proxy(request: NextRequest) {
   const cookieLocale = await detectLocaleFromCookie();

@@ -1,7 +1,7 @@
 import type { AbstractIntlMessages } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 
-import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
+import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
 
 import { defaultLocale, Locale } from "./locale";
 

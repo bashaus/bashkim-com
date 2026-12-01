@@ -1,7 +1,7 @@
 import { geolocation } from "@vercel/functions";
 import { NextRequest } from "next/server";
 
-import { Locale } from "../..";
+import { Locale } from "@/i18n/locale";
 
 const ipCountryLocale: Record<string, Locale> = {
   AD: Locale.CA, // Andorra

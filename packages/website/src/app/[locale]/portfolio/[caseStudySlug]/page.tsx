@@ -5,9 +5,9 @@ import CaseStudyPageLockup from "@/domains/case-study-page/lockups/CaseStudyPage
 import { getCaseStudyBody } from "@/domains/case-study-page/queries/get-case-study-body";
 import { getCaseStudyPage } from "@/domains/case-study-page/queries/get-case-study-page";
 import { getCaseStudySlugs } from "@/domains/case-study-page/queries/get-case-study-slugs";
+import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
 import { Locale, locales } from "@/i18n/locale";
 import { getPathname } from "@/i18n/navigation";
-import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export type CaseStudyPageParams = Readonly<{

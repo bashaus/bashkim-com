@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import { isLocale } from "../..";
+import { isLocale } from "@/i18n/locale";
 
 export async function detectLocaleFromCookie() {
   const cookieJar = await cookies();

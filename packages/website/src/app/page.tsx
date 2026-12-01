@@ -1,7 +1,7 @@
 import { redirect, RedirectType } from "next/navigation";
 
+import { determineLocale } from "@/i18n/determine-locale";
 import { getPathname } from "@/i18n/navigation";
-import { determineLocale } from "@/i18n/locale/source/determine";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export default async function RootPage() {

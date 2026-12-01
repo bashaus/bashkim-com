@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import AboutPageLockup from "@/domains/about-page/lockups/AboutPageLockup";
+import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
 import { getPathname } from "@/i18n/navigation";
-import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export async function generateMetadata(): Promise<Metadata> {

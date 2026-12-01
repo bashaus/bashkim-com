@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import SourcePageLockup from "@/domains/source-page/lockups/SourcePageLockup";
+import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
 import { locales } from "@/i18n/locale";
 import { getPathname } from "@/i18n/navigation";
-import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export const generateStaticParams = async () => {

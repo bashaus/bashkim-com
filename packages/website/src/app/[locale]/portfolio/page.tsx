@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 
 import PortfolioPageLockup from "@/domains/portfolio-page/lockups/PortfolioPageLockup";
 import { getPortfolioPage } from "@/domains/portfolio-page/queries/get-portfolio-page";
+import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
 import { locales } from "@/i18n/locale";
 import { getPathname } from "@/i18n/navigation";
-import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export const generateStaticParams = async () => {
