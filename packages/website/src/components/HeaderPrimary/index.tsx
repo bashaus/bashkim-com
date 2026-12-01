@@ -2,11 +2,7 @@ import Stack from "@mui/material/Stack";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import {
-  getAboutPath,
-  getPortfolioPath,
-  getSourcePath,
-} from "@/libraries/app/navigation";
+import { getPathname } from "@/i18n/navigation";
 
 import * as S from "./styles";
 
@@ -16,20 +12,20 @@ export default function HeaderPrimary() {
 
   const pathname = usePathname();
 
-  const portfolioPath = getPortfolioPath({ locale });
+  const portfolioPath = getPathname({ href: "/portfolio", locale });
   const isPortfolioPath = pathname.startsWith(portfolioPath);
 
-  const aboutPath = getAboutPath({ locale });
+  const aboutPath = getPathname({ href: "/about", locale });
   const isAboutPath = pathname.startsWith(aboutPath);
 
-  const sourcePath = getSourcePath({ locale });
+  const sourcePath = getPathname({ href: "/source", locale });
   const isSourcePath = pathname.startsWith(sourcePath);
 
   return (
     <Stack direction="row" role="menu">
       <S.PortfolioButton
         variant="navigation"
-        href={portfolioPath}
+        href="/portfolio"
         aria-current={isPortfolioPath ? "location" : undefined}
         role="menuitem"
       >
@@ -38,7 +34,7 @@ export default function HeaderPrimary() {
 
       <S.AboutButton
         variant="navigation"
-        href={aboutPath}
+        href="/about"
         aria-current={isAboutPath ? "location" : undefined}
         role="menuitem"
       >
@@ -47,7 +43,7 @@ export default function HeaderPrimary() {
 
       <S.SourceButton
         variant="navigation"
-        href={sourcePath}
+        href="/source"
         aria-current={isSourcePath ? "location" : undefined}
         role="menuitem"
       >

@@ -1,9 +1,7 @@
 import type { Case_Study } from "@bashkim-com/prismic-dal";
 import Image from "next/image";
-import Link from "next/link";
-import { useLocale } from "next-intl";
 
-import { getCaseStudyPath } from "@/libraries/app/navigation";
+import { Link } from "@/i18n/navigation";
 
 import * as S from "./styles";
 
@@ -14,14 +12,14 @@ export type PortfolioCaseStudyBrickProps = Readonly<{
 export default function PortfolioCaseStudyBrick({
   caseStudy,
 }: PortfolioCaseStudyBrickProps) {
-  const locale = useLocale();
-
   return (
     <Link
-      href={getCaseStudyPath({
-        locale,
-        caseStudySlug: caseStudy._meta.uid ?? "",
-      })}
+      href={{
+        pathname: "/portfolio/[caseStudySlug]",
+        params: {
+          caseStudySlug: caseStudy._meta.uid ?? "",
+        },
+      }}
     >
       <S.Container>
         <S.Icon>

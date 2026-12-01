@@ -1,8 +1,8 @@
 import { GetSitemapCaseStudies } from "@bashkim-com/prismic-dal";
 import { MetadataRoute } from "next";
 
-import { locales } from "@/i18n/locale/locale";
-import { getCaseStudyPath } from "@/libraries/app/navigation";
+import { locales } from "@/i18n/locale";
+import { getPathname } from "@/i18n/navigation";
 import { sitemapFileSchema } from "@/libraries/app/sitemap";
 import { apolloClient } from "@/libraries/prismic/client";
 
@@ -25,9 +25,14 @@ export default async function CaseStudiesSitemapProps(): Promise<MetadataRoute.S
         paths: Object.fromEntries(
           locales.map((locale) => [
             locale,
-            getCaseStudyPath({
+            getPathname({
+              href: {
+                pathname: "/portfolio/[caseStudySlug]",
+                params: {
+                  caseStudySlug: caseStudy._meta.uid ?? "",
+                },
+              },
               locale,
-              caseStudySlug: caseStudy._meta.uid ?? "",
             }),
           ]),
         ),

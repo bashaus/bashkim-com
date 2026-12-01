@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 
-import { defaultLocale } from "../locale";
+import { defaultLocale } from "..";
 import { getLocaleFromAcceptLanguage } from "./accept-language/get";
 import { getLocaleFromCookie } from "./cookie/get";
 import { getLocaleFromVercel } from "./vercel/get";

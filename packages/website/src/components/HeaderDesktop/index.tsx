@@ -3,7 +3,6 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 import { ComponentType, PropsWithChildren } from "react";
@@ -13,7 +12,7 @@ import { HeaderDesktopVariant } from "@/components/HeaderDesktop/interfaces";
 import HeaderPrimary from "@/components/HeaderPrimary";
 import HeaderSocial from "@/components/HeaderSocial";
 import { useNavigation } from "@/domains/navigation/components/Navigation/context";
-import { getHomePath } from "@/libraries/app/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 
 import * as S from "./styles";
 
@@ -37,7 +36,7 @@ export default function HeaderDesktop({ variant }: HeaderDesktopProps) {
   const locale = useLocale();
   const { navigationState } = useNavigation();
   const pathname = usePathname();
-  const homePath = getHomePath({ locale });
+  const homePath = getPathname({ href: "/", locale });
   const isHomePath = pathname === homePath;
 
   const VariantComponent = variantComponent[variant];
@@ -47,7 +46,7 @@ export default function HeaderDesktop({ variant }: HeaderDesktopProps) {
       <Container>
         <Toolbar disableGutters role="toolbar">
           <Box sx={{ flex: 1 }}>
-            <Link href={homePath}>
+            <Link href="/">
               <MenuStrapline animated={isHomePath} />
             </Link>
           </Box>

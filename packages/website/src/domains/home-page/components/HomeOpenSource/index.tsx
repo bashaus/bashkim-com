@@ -13,9 +13,7 @@ import CardContent from "@mui/material/CardContent";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import { useLocale, useTranslations } from "next-intl";
-
-import { getSourcePath } from "@/libraries/app/navigation";
+import { useTranslations } from "next-intl";
 
 import image from "./background.png";
 
@@ -35,7 +33,6 @@ export default function HomePage() {
 `;
 
 export default function HomeOpenSource() {
-  const locale = useLocale();
   const t = useTranslations("HomeOpenSource");
 
   return (
@@ -52,7 +49,7 @@ export default function HomeOpenSource() {
               <Typography gutterBottom>{t("paragraph2")}</Typography>
 
               <Box sx={{ paddingTop: 3 }}>
-                <Button variant="outlined" href={getSourcePath({ locale })}>
+                <Button variant="outlined" href="/source">
                   {t("learnMoreButtonLabel")}
                 </Button>
               </Box>

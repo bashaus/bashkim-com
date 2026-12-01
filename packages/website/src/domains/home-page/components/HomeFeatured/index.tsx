@@ -5,19 +5,17 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import {
   getExternalGitHubUrl,
   getExternalLinkedInUrl,
   getExternalMediumUrl,
-  getPortfolioPath,
 } from "@/libraries/app/navigation";
 
 import * as S from "./styles";
 
 export default function HomeFeatured() {
-  const locale = useLocale();
   const t = useTranslations("HomeFeatured");
 
   return (
@@ -35,9 +33,7 @@ export default function HomeFeatured() {
               </CardContent>
 
               <CardActions>
-                <Button href={getPortfolioPath({ locale })}>
-                  {t("portfolioButtonLabel")}
-                </Button>
+                <Button href="/portfolio">{t("portfolioButtonLabel")}</Button>
               </CardActions>
             </Card>
           </S.Link>

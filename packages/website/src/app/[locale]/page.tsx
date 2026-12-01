@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 
 import HomePageLockup from "@/domains/home-page/lockups/HomePageLockup";
 import { getHomePage } from "@/domains/home-page/queries/get-home-page";
-import { locales } from "@/i18n/locale/locale";
+import { locales } from "@/i18n/locale";
+import { getPathname } from "@/i18n/navigation";
 import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
-import { getHomePath } from "@/libraries/app/navigation";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export const generateStaticParams = async () => {
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: homePage.meta_title,
     description: homePage.meta_description,
     alternates: {
-      canonical: pathAsUrl(getHomePath({ locale })),
+      canonical: pathAsUrl(getPathname({ href: "/", locale })),
     },
   };
 }

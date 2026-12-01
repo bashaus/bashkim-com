@@ -1,11 +1,12 @@
-import type { LinkProps as NextLinkProps } from "next/link";
-import NextLink from "next/link";
-import { forwardRef } from "react";
+import { ComponentProps, forwardRef } from "react";
 
-const MuiNextLink = forwardRef<HTMLAnchorElement, NextLinkProps>(
-  function MuiNextLink(props, ref) {
-    return <NextLink ref={ref} {...props} />;
-  },
-);
+import { Link as NextLink } from "@/i18n/navigation";
+
+const MuiNextLink = forwardRef<
+  HTMLAnchorElement,
+  ComponentProps<typeof NextLink>
+>(function MuiNextLink(props, ref) {
+  return <NextLink ref={ref} {...props} />;
+});
 
 export default MuiNextLink;

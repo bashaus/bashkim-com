@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { match } from "path-to-regexp";
 
-import { isLocale } from "../../locale";
+import { isLocale } from "../..";
 
 const matcher = match<{ locale: string }>("/:locale{/*rest}");
 

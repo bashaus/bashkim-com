@@ -7,23 +7,16 @@ import {
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
-import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
-import {
-  getSocialsGitHubPath,
-  getSocialsLinkedInPath,
-  getSocialsMediumPath,
-  getSocialsStackOverflowPath,
-} from "@/libraries/app/navigation";
+import { Link } from "@/i18n/navigation";
 
 export default function HeaderSocial() {
-  const locale = useLocale();
   const t = useTranslations("HeaderSocial");
 
   return (
     <Stack direction="row">
-      <Link href={getSocialsGitHubPath({ locale })}>
+      <Link href="/socials/github">
         <Tooltip title={t("gitHubTooltipLabel")} arrow placement="bottom">
           <IconButton sx={{ color: "currentColor" }}>
             <GitHubVector width={30} height={30} />
@@ -31,7 +24,7 @@ export default function HeaderSocial() {
         </Tooltip>
       </Link>
 
-      <Link href={getSocialsMediumPath({ locale })}>
+      <Link href="/socials/medium">
         <Tooltip title={t("mediumTooltipLabel")} arrow placement="bottom">
           <IconButton sx={{ color: "currentColor" }}>
             <MediumVector width={30} height={30} />
@@ -39,7 +32,7 @@ export default function HeaderSocial() {
         </Tooltip>
       </Link>
 
-      <Link href={getSocialsLinkedInPath({ locale })}>
+      <Link href="/socials/linked-in">
         <Tooltip title={t("linkedInTooltipLabel")} arrow placement="bottom">
           <IconButton sx={{ color: "currentColor" }}>
             <LinkedInOutlinedVector width={30} height={30} />
@@ -47,7 +40,7 @@ export default function HeaderSocial() {
         </Tooltip>
       </Link>
 
-      <Link href={getSocialsStackOverflowPath({ locale })}>
+      <Link href="/socials/stack-overflow">
         <Tooltip
           title={t("stackOverflowTooltipLabel")}
           arrow

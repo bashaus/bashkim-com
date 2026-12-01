@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import type { PropsWithChildren, ReactNode } from "react";
 
 import GoogleAnalyticsTag from "@/components/GoogleAnalyticsTag";
-import { defaultLocale } from "@/i18n/locale/locale";
+import { defaultLocale } from "@/i18n/locale";
 import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 import SiteLayout from "@/layouts/SiteLayout";
 

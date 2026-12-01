@@ -1,4 +1,4 @@
-import { Locale } from "@/i18n/locale/locale";
+import { Locale } from "@/i18n/locale";
 
 export const prismicLocaleLanguages: Record<string, Locale> = {
   ca: Locale.CA,

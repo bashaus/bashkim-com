@@ -1,22 +1,19 @@
 import InlineLogo from "@bashkim-com/design-system/InlineLogo";
 import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import {
-  getCookiesPath,
   getExternalGitHubUrl,
   getExternalLinkedInUrl,
   getExternalMediumUrl,
   getExternalSitePointUrl,
   getExternalStackOverflowUrl,
-  getPortfolioPath,
 } from "@/libraries/app/navigation";
 
 import * as S from "./styles";
 
 export default function FooterNavigation() {
-  const locale = useLocale();
   const t = useTranslations("FooterNavigation");
 
   return (
@@ -50,7 +47,7 @@ export default function FooterNavigation() {
         <S.FooterColumn>
           <S.FooterHeader>{t("portfolioTitle")}</S.FooterHeader>
 
-          <Link variant="footer-link" href={getPortfolioPath({ locale })}>
+          <Link variant="footer-link" href="/portfolio">
             {t("caseStudiesButtonLabel")}
           </Link>
 
@@ -87,7 +84,7 @@ export default function FooterNavigation() {
 
         <S.FooterColumn>
           <S.FooterHeader>{t("legalTitle")}</S.FooterHeader>
-          <Link variant="footer-link" href={getCookiesPath({ locale })}>
+          <Link variant="footer-link" href="/cookies">
             {t("cookiesButtonLabel")}
           </Link>
         </S.FooterColumn>

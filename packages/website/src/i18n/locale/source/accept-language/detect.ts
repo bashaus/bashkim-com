@@ -3,7 +3,7 @@ import Negotiator from "negotiator";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { defaultLocale, locales } from "@/i18n/locale/locale";
+import { defaultLocale, locales } from "@/i18n/locale";
 
 const languagesSchema = z
   .array(z.string())

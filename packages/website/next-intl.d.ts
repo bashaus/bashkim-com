@@ -1,4 +1,4 @@
-import { Locale } from "@/i18n/locale/locale";
+import { Locale } from "@/i18n/locale";
 
 declare module "next-intl" {
   interface AppConfig {

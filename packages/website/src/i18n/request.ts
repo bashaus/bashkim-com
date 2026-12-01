@@ -3,7 +3,7 @@ import { getRequestConfig } from "next-intl/server";
 
 import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
 
-import { defaultLocale, Locale } from "./locale/locale";
+import { defaultLocale, Locale } from "./locale";
 
 type MessageLoader = () => Promise<{ default: AbstractIntlMessages }>;
 

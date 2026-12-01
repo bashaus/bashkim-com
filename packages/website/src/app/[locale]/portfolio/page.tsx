@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 
 import PortfolioPageLockup from "@/domains/portfolio-page/lockups/PortfolioPageLockup";
 import { getPortfolioPage } from "@/domains/portfolio-page/queries/get-portfolio-page";
-import { locales } from "@/i18n/locale/locale";
+import { locales } from "@/i18n/locale";
+import { getPathname } from "@/i18n/navigation";
 import { getLocaleFromPath } from "@/i18n/locale/source/path/get";
-import { getPortfolioPath } from "@/libraries/app/navigation";
 import { pathAsUrl } from "@/libraries/app/path-as-url";
 
 export const generateStaticParams = async () => {
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: portfolioPage.meta_title,
     description: portfolioPage.meta_description,
     alternates: {
-      canonical: pathAsUrl(getPortfolioPath({ locale })),
+      canonical: pathAsUrl(getPathname({ href: "/portfolio", locale })),
     },
   };
 }

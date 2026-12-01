@@ -5,12 +5,9 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import { useLocale, useTranslations } from "next-intl";
-
-import { getSourcePath } from "@/libraries/app/navigation";
+import { useTranslations } from "next-intl";
 
 export default function FooterCopyright() {
-  const locale = useLocale();
   const t = useTranslations("FooterCopyright");
 
   return (
@@ -32,7 +29,7 @@ export default function FooterCopyright() {
 
         <Box sx={{ marginLeft: 2 }}>
           <Button
-            href={getSourcePath({ locale })}
+            href="/source"
             size="small"
             startIcon={<CodeIcon />}
             sx={{ color: "currentColor" }}

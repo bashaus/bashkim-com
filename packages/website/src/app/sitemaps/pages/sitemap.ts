@@ -1,13 +1,8 @@
 import { GetSitemapPages } from "@bashkim-com/prismic-dal";
 import { MetadataRoute } from "next";
 
-import { locales } from "@/i18n/locale/locale";
-import {
-  getAboutPath,
-  getCookiesPath,
-  getHomePath,
-  getPortfolioPath,
-} from "@/libraries/app/navigation";
+import { locales } from "@/i18n/locale";
+import { getPathname } from "@/i18n/navigation";
 import { sitemapFileSchema } from "@/libraries/app/sitemap";
 import { apolloClient } from "@/libraries/prismic/client";
 
@@ -26,7 +21,7 @@ export default async function PagesSitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: homePage.sitemap_changefreq,
         priority: homePage.sitemap_priority,
         paths: Object.fromEntries(
-          locales.map((locale) => [locale, getHomePath({ locale })]),
+          locales.map((locale) => [locale, getPathname({ href: "/", locale })]),
         ),
       }),
     );
@@ -42,7 +37,10 @@ export default async function PagesSitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: portfolioPage.sitemap_changefreq,
         priority: portfolioPage.sitemap_priority,
         paths: Object.fromEntries(
-          locales.map((locale) => [locale, getPortfolioPath({ locale })]),
+          locales.map((locale) => [
+            locale,
+            getPathname({ href: "/portfolio", locale }),
+          ]),
         ),
       }),
     );
@@ -52,14 +50,20 @@ export default async function PagesSitemap(): Promise<MetadataRoute.Sitemap> {
     await sitemapFileSchema.parseAsync({
       priority: 1,
       paths: Object.fromEntries(
-        locales.map((locale) => [locale, getAboutPath({ locale })]),
+        locales.map((locale) => [
+          locale,
+          getPathname({ href: "/about", locale }),
+        ]),
       ),
     }),
 
     await sitemapFileSchema.parseAsync({
       priority: 0.1,
       paths: Object.fromEntries(
-        locales.map((locale) => [locale, getCookiesPath({ locale })]),
+        locales.map((locale) => [
+          locale,
+          getPathname({ href: "/cookies", locale }),
+        ]),
       ),
     }),
   );
