@@ -67,10 +67,10 @@ export const Interaction = {
     const user = userEvent.setup({ delay: 300 });
     const nextButton = canvas.getByRole("button", { name: "Next" });
 
-    expect(nextButton).toBeEnabled();
+    await expect(nextButton).toBeEnabled();
     await user.click(nextButton);
     await user.click(nextButton);
-    expect(nextButton).not.toBeEnabled();
+    await expect(nextButton).not.toBeEnabled();
   },
 } satisfies Story;
 
