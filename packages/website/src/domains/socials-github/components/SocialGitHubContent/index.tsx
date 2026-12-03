@@ -13,7 +13,6 @@ import { useTranslations } from "next-intl";
 
 import SocialGitHubItem from "@/domains/socials-github/components/SocialGitHubItem";
 import { getExternalGitHubUrl } from "@/libraries/app/navigation";
-import MuiNextLink from "@/libraries/material-ui/link";
 
 export type SocialGitHubContentProps = Readonly<{
   repositoryCount: number;

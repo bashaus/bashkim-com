@@ -3,14 +3,14 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import type { PropsWithChildren, ReactNode } from "react";
 
-import { isLocale, Locale } from "@/i18n/locale";
+import { isLocale } from "@/i18n/locale";
 import SiteLayout from "@/layouts/SiteLayout";
 
 export type RootLayoutProps = Readonly<
   PropsWithChildren<{
     socialModals: ReactNode;
     params: Promise<{
-      locale: Locale;
+      locale: string;
     }>;
   }>
 >;
