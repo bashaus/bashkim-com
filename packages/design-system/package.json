@@ -20,6 +20,7 @@
     "./CarouselProvider": "./src/carousel/CarouselProvider/index.tsx",
     "./CarouselSlider": "./src/carousel/CarouselSlider/index.tsx",
     "./CarouselViewport": "./src/carousel/CarouselViewport/index.tsx",
+    "./DialogCloseButton": "./src/dialog/DialogCloseButton/index.tsx",
     "./CodeHighlight": "./src/code/CodeHighlight/index.tsx",
     "./Backdrop": "./src/components/Backdrop/index.tsx",
     "./Group": "./src/components/Group/index.tsx",

@@ -1,3 +1,11 @@
+RootLayout:
+  titleDefault: Bashkim Isai - Digital Technologist
+  titleTemplate: "%s | Bashkim Isai"
+
+NotFoundPageLockup:
+  title: Page not found
+  description: The page you're looking for does not exist
+
 HeaderActionHome:
   iconAriaLabel: Back to Homepage
 
@@ -5,7 +13,7 @@ HeaderActionPortfolio:
   iconAriaLabel: Back to Portfolio
 
 HeaderActionSiteSettings:
-  siteSettingsButtonLabel: Site settings
+  siteSettingsTooltipLabel: Site settings
 
 HeaderMobile:
   siteName: Bashkim Isai
@@ -22,7 +30,14 @@ HeaderSocial:
   linkedInTooltipLabel: LinkedIn
   stackOverflowTooltipLabel: Stack Overflow
 
-SiteSettings:
+HeaderActionLocale:
+  translateTooltipLabel: Language
+
+SiteLocaleDialog:
+  dialogTitle: Language / Idioma / Llenga
+  closeButtonLabel: Close
+
+SiteSettingsDialog:
   dialogTitle: Site settings
   appearanceLabel: Appearance
   gridLinesLabel: Grid lines
@@ -202,6 +217,8 @@ FooterNavigation:
 
   legalTitle: Legal
   cookiesButtonLabel: Cookies
+
+  languageTitle: Language
 
 FooterCopyright:
   siteSourceButtonLabel: Site source

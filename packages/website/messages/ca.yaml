@@ -1,3 +1,11 @@
+RootLayout:
+  titleDefault: Bashkim Isai - Tecnòleg digital
+  titleTemplate: "%s | Bashkim Isai"
+
+NotFoundPageLockup:
+  title: Pàgina no trobada
+  description: La pàgina que cerques no existeix
+
 HeaderActionHome:
   iconAriaLabel: Torna a la pàgina d'inici
 
@@ -5,7 +13,7 @@ HeaderActionPortfolio:
   iconAriaLabel: Torna al portafoli
 
 HeaderActionSiteSettings:
-  siteSettingsButtonLabel: Configuració del lloc
+  siteSettingsTooltipLabel: Configuració del lloc
 
 HeaderMobile:
   siteName: Bashkim Isai
@@ -22,7 +30,14 @@ HeaderSocial:
   linkedInTooltipLabel: LinkedIn
   stackOverflowTooltipLabel: Stack Overflow
 
-SiteSettings:
+HeaderActionLocale:
+  translateTooltipLabel: Llengua
+
+SiteLocaleDialog:
+  dialogTitle: Language / Idioma / Llenga
+  closeButtonLabel: Tanca
+
+SiteSettingsDialog:
   dialogTitle: Configuració del lloc
   appearanceLabel: Aparença
   gridLinesLabel: Línies de quadrícula
@@ -187,7 +202,9 @@ FooterNavigation:
   onLinkedInButtonLabel: LinkedIn
 
   legalTitle: Legal
-  cookiesButtonLabel: Galetes
+  cookiesButtonLabel: Cookies
+
+  languageTitle: Llengua
 
 FooterCopyright:
   siteSourceButtonLabel: Codi font del lloc

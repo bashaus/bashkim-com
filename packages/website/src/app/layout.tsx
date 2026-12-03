@@ -1,49 +1,31 @@
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import type { PropsWithChildren, ReactNode } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { PropsWithChildren } from "react";
 
 import GoogleAnalyticsTag from "@/components/GoogleAnalyticsTag";
-import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
-import { defaultLocale } from "@/i18n/locale";
-import SiteLayout from "@/layouts/SiteLayout";
 
-export type RootLayoutProps = Readonly<
-  PropsWithChildren<{
-    socialModals: ReactNode;
-  }>
->;
+export type RootLayoutProps = Readonly<PropsWithChildren>;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("RootLayout");
+
   return {
     title: {
-      default: "Bashkim Isai - Digital Technologist",
-      template: "%s | Bashkim Isai",
+      default: t("titleDefault"),
+      template: t("titleTemplate"),
     },
   };
 }
 
-export default async function RootLayout({
-  children,
-  socialModals,
-}: RootLayoutProps) {
-  const locale = await getLocaleFromPath().catch(() => defaultLocale);
+export default async function RootLayout({ children }: RootLayoutProps) {
+  const locale = await getLocale();
 
   return (
     <html lang={locale} dir="ltr">
       <GoogleAnalyticsTag />
-      <body>
-        <NextIntlClientProvider>
-          <AppRouterCacheProvider>
-            <SiteLayout>
-              {children}
-              {socialModals}
-            </SiteLayout>
-          </AppRouterCacheProvider>
-        </NextIntlClientProvider>
-        <SpeedInsights />
-      </body>
+      <body>{children}</body>
+      <SpeedInsights />
     </html>
   );
 }

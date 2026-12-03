@@ -1,5 +1,4 @@
-import CloseIcon from "@mui/icons-material/Close";
-import Button from "@mui/material/Button";
+import DialogCloseButton from "@bashkim-com/design-system/DialogCloseButton";
 import DialogActions from "@mui/material/DialogActions";
 import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
@@ -32,9 +31,9 @@ export default function SocialsDrawerView({
 
       <Divider />
       <DialogActions>
-        <Button startIcon={<CloseIcon />} onClick={handleClose}>
+        <DialogCloseButton onClick={handleClose}>
           {t("closeButtonLabel")}
-        </Button>
+        </DialogCloseButton>
       </DialogActions>
     </Drawer>
   );

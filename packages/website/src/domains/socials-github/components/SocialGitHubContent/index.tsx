@@ -42,7 +42,6 @@ export default function SocialGitHubContent({
         <SocialsMotion key={++i} custom={i}>
           <ListItemButton
             component="a"
-            LinkComponent={MuiNextLink}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"

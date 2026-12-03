@@ -14,3 +14,21 @@ export function isLocale(value?: unknown): value is Locale {
 
 export const locales = Object.values(Locale);
 export const defaultLocale = Locale.EN;
+
+export const localeDetails = [
+  {
+    locale: Locale.EN,
+    localeName: "English",
+    englishName: "English",
+  },
+  {
+    locale: Locale.ES,
+    localeName: "Español",
+    englishName: "Spanish",
+  },
+  {
+    locale: Locale.CA,
+    localeName: "Català",
+    englishName: "Catalan",
+  },
+];

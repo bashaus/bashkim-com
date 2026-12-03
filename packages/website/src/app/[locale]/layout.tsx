@@ -1,11 +1,38 @@
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
 import { notFound } from "next/navigation";
-import { PropsWithChildren } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import type { PropsWithChildren, ReactNode } from "react";
 
-import { getLocaleFromPath } from "@/i18n/determine-locale/path/get";
+import { isLocale, Locale } from "@/i18n/locale";
+import SiteLayout from "@/layouts/SiteLayout";
 
-export type LocaleLayoutProps = Readonly<PropsWithChildren>;
+export type RootLayoutProps = Readonly<
+  PropsWithChildren<{
+    socialModals: ReactNode;
+    params: Promise<{
+      locale: Locale;
+    }>;
+  }>
+>;
 
-export default async function LocaleLayout({ children }: LocaleLayoutProps) {
-  await getLocaleFromPath().catch(() => notFound());
-  return children;
+export default async function RootLayout({
+  children,
+  params,
+  socialModals,
+}: RootLayoutProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  return (
+    <NextIntlClientProvider locale={locale} key={locale}>
+      <AppRouterCacheProvider>
+        <SiteLayout>
+          {children}
+          {socialModals}
+        </SiteLayout>
+      </AppRouterCacheProvider>
+    </NextIntlClientProvider>
+  );
 }

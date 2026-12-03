@@ -3,6 +3,7 @@ import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";
 import { useTranslations } from "next-intl";
 
+import { defaultLocale, localeDetails } from "@/i18n/locale";
 import {
   getExternalGitHubUrl,
   getExternalLinkedInUrl,
@@ -87,6 +88,24 @@ export default function FooterNavigation() {
           <Link variant="footer-link" href="/cookies">
             {t("cookiesButtonLabel")}
           </Link>
+        </S.FooterColumn>
+
+        <S.FooterColumn>
+          <S.FooterHeader>{t("languageTitle")}</S.FooterHeader>
+
+          {localeDetails.map((localeDetail) => (
+            <Link
+              variant="footer-link"
+              href="/"
+              locale={localeDetail.locale}
+              key={localeDetail.locale}
+            >
+              {localeDetail.localeName}
+              {localeDetail.locale !== defaultLocale && (
+                <> ({localeDetail.englishName})</>
+              )}
+            </Link>
+          ))}
         </S.FooterColumn>
       </S.FooterGrid>
     </Container>

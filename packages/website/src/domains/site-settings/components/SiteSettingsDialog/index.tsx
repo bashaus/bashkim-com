@@ -1,6 +1,5 @@
-import CloseIcon from "@mui/icons-material/Close";
+import DialogCloseButton from "@bashkim-com/design-system/DialogCloseButton";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -13,13 +12,16 @@ import { ComponentPropsWithoutRef } from "react";
 import SiteSettingsAppearance from "@/domains/site-settings/components/SiteSettingsAppearance";
 import SiteSettingsGridLines from "@/domains/site-settings/components/SiteSettingsGridLines";
 
-export type SiteSettingsProps = Readonly<{
+export type SiteSettingsDialogProps = Readonly<{
   open: boolean;
   onClose: ComponentPropsWithoutRef<"button">["onClick"];
 }>;
 
-export default function SiteSettings({ open, onClose }: SiteSettingsProps) {
-  const t = useTranslations("SiteSettings");
+export default function SiteSettingsDialog({
+  open,
+  onClose,
+}: SiteSettingsDialogProps) {
+  const t = useTranslations("SiteSettingsDialog");
 
   return (
     <Dialog open={open} onClose={onClose} sx={{ maxWidth: "xs" }} fullWidth>
@@ -44,12 +46,9 @@ export default function SiteSettings({ open, onClose }: SiteSettingsProps) {
       </DialogContent>
 
       <DialogActions>
-        <Button
-          onClick={onClose}
-          startIcon={<CloseIcon sx={{ width: 16, height: 16 }} />}
-        >
+        <DialogCloseButton onClick={onClose}>
           {t("closeButtonLabel")}
-        </Button>
+        </DialogCloseButton>
       </DialogActions>
     </Dialog>
   );

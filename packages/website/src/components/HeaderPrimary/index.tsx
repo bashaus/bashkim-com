@@ -1,4 +1,3 @@
-import Stack from "@mui/material/Stack";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -22,7 +21,7 @@ export default function HeaderPrimary() {
   const isSourcePath = pathname.startsWith(sourcePath);
 
   return (
-    <Stack direction="row" role="menu">
+    <>
       <S.PortfolioButton
         variant="navigation"
         href="/portfolio"
@@ -49,6 +48,6 @@ export default function HeaderPrimary() {
       >
         <span data-label>{t("sourceButtonLabel")}</span>
       </S.SourceButton>
-    </Stack>
+    </>
   );
 }

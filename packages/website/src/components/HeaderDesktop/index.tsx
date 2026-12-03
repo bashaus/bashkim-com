@@ -14,6 +14,7 @@ import HeaderSocial from "@/components/HeaderSocial";
 import { useNavigation } from "@/domains/navigation/components/Navigation/context";
 import { getPathname, Link } from "@/i18n/navigation";
 
+import HeaderActionLocale from "../HeaderActionLocale";
 import * as S from "./styles";
 
 export type HeaderDesktopProps = Readonly<{
@@ -54,6 +55,7 @@ export default function HeaderDesktop({ variant }: HeaderDesktopProps) {
           <Stack direction="row">
             <HeaderPrimary />
             <HeaderSocial />
+            <HeaderActionLocale />
             <HeaderActionSiteSettings />
           </Stack>
         </Toolbar>
