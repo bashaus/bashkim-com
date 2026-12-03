@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "next/navigation": require.resolve("next/navigation.js"),
     },
   },
 
@@ -23,6 +24,12 @@ export default defineConfig({
       clean: true,
       reporter: ["lcov"],
       include: ["src/**/*.{ts,tsx}"],
+    },
+
+    server: {
+      deps: {
+        inline: ["next-intl"],
+      },
     },
 
     setupFiles: ["./vitest.setup.ts"],
