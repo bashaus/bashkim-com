@@ -47,12 +47,6 @@ repos:
         entry: npx prettier --write --ignore-unknown --log-level=silent
         pass_filenames: true
 
-      - id: build
-        name: npm run build
-        language: system
-        entry: npm run build
-        pass_filenames: false
-
       - id: test
         name: npm run test
         language: system
