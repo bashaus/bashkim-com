@@ -12,30 +12,49 @@ repos:
     rev: v0.19.1
     hooks:
       - id: gitlint
+        name: gitlint
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.24.2
     hooks:
       - id: gitleaks
+        name: gitleaks
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-yaml
+        name: check yaml
       - id: check-json
+        name: check json
       - id: trailing-whitespace
+        name: check whitespace
       - id: end-of-file-fixer
+        name: check eof
       - id: mixed-line-ending
+        name: check line endings
         args:
           - "--fix=lf"
 
   - repo: local
     hooks:
       - id: prettier
-        name: prettier
+        name: npx prettier
         language: node
         additional_dependencies:
           - prettier@3.8.1
           - prettier-plugin-packagejson@3.0.2
         entry: npx prettier --write --ignore-unknown --log-level=silent
         pass_filenames: true
+
+      - id: build
+        name: npm run build
+        language: system
+        entry: npm run build
+        pass_filenames: false
+
+      - id: test
+        name: npm run test
+        language: system
+        entry: npm run test
+        pass_filenames: false
