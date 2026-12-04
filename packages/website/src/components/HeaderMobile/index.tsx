@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
 import { ReactNode } from "react";
 
-import HeaderActionSiteSettings from "@/components/HeaderActionSiteSettings";
 import HeaderPrimary from "@/components/HeaderPrimary";
 import HeaderSocial from "@/components/HeaderSocial";
 
+import HeaderActionLocale from "../HeaderActionLocale";
 import * as S from "./styles";
 
 export type HeaderMobileProps = Readonly<{
@@ -18,17 +18,19 @@ export default function HeaderMobile({ backButton }: HeaderMobileProps) {
     <S.Container role="toolbar">
       <S.PrimaryToolbar disableGutters>
         <S.PrimaryAction>{backButton}</S.PrimaryAction>
-        <S.SiteTitle sx={{ flex: 1 }}>
+
+        <S.SiteTitle>
           <S.SiteName>{t("siteName")}</S.SiteName>
           <S.SiteDescription>{t("siteDescription")}</S.SiteDescription>
         </S.SiteTitle>
+
         <S.PrimaryAction>
-          <HeaderActionSiteSettings />
+          <HeaderActionLocale />
         </S.PrimaryAction>
       </S.PrimaryToolbar>
 
       <S.SecondaryToolbarBox>
-        <S.SecondaryToolbar disableGutters>
+        <S.SecondaryToolbar direction="row">
           <HeaderPrimary />
           <HeaderSocial />
         </S.SecondaryToolbar>

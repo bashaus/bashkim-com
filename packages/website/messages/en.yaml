@@ -34,7 +34,7 @@ HeaderActionLocale:
   translateTooltipLabel: Language
 
 SiteLocaleDialog:
-  dialogTitle: Language / Idioma / Llenga
+  dialogTitle: Hello
   closeButtonLabel: Close
 
 SiteSettingsDialog:

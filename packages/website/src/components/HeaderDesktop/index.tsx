@@ -1,7 +1,5 @@
 import MenuStrapline from "@bashkim-com/design-system/MenuStrapline";
-import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -46,18 +44,18 @@ export default function HeaderDesktop({ variant }: HeaderDesktopProps) {
     <VariantComponent data-scroll-at-top={navigationState.scrollAtTop}>
       <Container>
         <Toolbar disableGutters role="toolbar">
-          <Box sx={{ flex: 1 }}>
+          <S.Logo>
             <Link href="/">
               <MenuStrapline animated={isHomePath} />
             </Link>
-          </Box>
+          </S.Logo>
 
-          <Stack direction="row">
+          <S.Menu direction="row">
             <HeaderPrimary />
             <HeaderSocial />
             <HeaderActionLocale />
             <HeaderActionSiteSettings />
-          </Stack>
+          </S.Menu>
         </Toolbar>
       </Container>
     </VariantComponent>

@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
@@ -27,6 +28,7 @@ export const SiteTitle = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "center",
   height: 60,
+  flex: 1,
 }));
 
 export const SiteName = styled(Typography)(() => ({
@@ -59,7 +61,8 @@ export const SecondaryToolbarBox = styled(Box)(() => ({
   */
 }));
 
-export const SecondaryToolbar = styled(Toolbar)(() => ({
+export const SecondaryToolbar = styled(Stack)(() => ({
   overflow: "scroll",
   scrollbarWidth: "thin",
+  justifyContent: "space-between",
 }));

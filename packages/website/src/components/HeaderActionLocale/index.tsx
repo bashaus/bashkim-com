@@ -1,33 +1,31 @@
 import LanguageIcon from "@mui/icons-material/Language";
-import { useTranslations } from "next-intl";
-import { useCallback, useRef, useState } from "react";
+import Tooltip from "@mui/material/Tooltip";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 
 import SiteLocaleDialog from "@/domains/site-locale/components/SiteLocaleDialog";
 
-import HeaderIconButton from "../HeaderIconButton";
+import * as S from "./styles";
 
 export default function HeaderActionLocale() {
-  const iconRef = useRef(null);
+  const locale = useLocale();
+
   const t = useTranslations("HeaderActionLocale");
   const [open, setOpen] = useState<boolean>(false);
 
-  const handleSignifierClick = useCallback(() => {
-    setOpen(true);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setOpen(false);
-  }, []);
+  const handleSignifierClick = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   return (
     <>
-      <HeaderIconButton
-        ref={iconRef}
-        tooltipTitle={t("translateTooltipLabel")}
-        onClick={handleSignifierClick}
-      >
-        <LanguageIcon />
-      </HeaderIconButton>
+      <Tooltip title={t("translateTooltipLabel")}>
+        <S.Chip
+          color="info"
+          onClick={handleSignifierClick}
+          icon={<LanguageIcon />}
+          label={locale.toUpperCase()}
+        />
+      </Tooltip>
 
       <SiteLocaleDialog open={open} onClose={handleClose} />
     </>

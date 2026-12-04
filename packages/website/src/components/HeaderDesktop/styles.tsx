@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 
 export const GlassHeader = styled(Box)(({ theme }) => [
@@ -100,3 +101,11 @@ export const BaseHeader = styled(Box)(({ theme }) => [
     },
   }),
 ]);
+
+export const Logo = styled(Box)(() => ({
+  flex: 1,
+}));
+
+export const Menu = styled(Stack)(() => ({
+  alignItems: "center",
+}));

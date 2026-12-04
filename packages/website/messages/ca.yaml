@@ -34,7 +34,7 @@ HeaderActionLocale:
   translateTooltipLabel: Llengua
 
 SiteLocaleDialog:
-  dialogTitle: Language / Idioma / Llenga
+  dialogTitle: Hello
   closeButtonLabel: Tanca
 
 SiteSettingsDialog:

@@ -4,6 +4,7 @@ import {
   MediumVector,
   StackOverflowVector,
 } from "@bashkim-com/design-system/SocialsAssets";
+import Stack from "@mui/material/Stack";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,7 @@ export default function HeaderSocial() {
   const t = useTranslations("HeaderSocial");
 
   return (
-    <>
+    <Stack direction="row">
       <Link href="/socials/github">
         <HeaderIconButton tooltipTitle={t("gitHubTooltipLabel")}>
           <GitHubVector width={30} height={30} />
@@ -38,6 +39,6 @@ export default function HeaderSocial() {
           <StackOverflowVector width={30} height={30} />
         </HeaderIconButton>
       </Link>
-    </>
+    </Stack>
   );
 }
