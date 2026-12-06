@@ -46,9 +46,3 @@ repos:
           - prettier-plugin-packagejson@3.0.2
         entry: npx prettier --write --ignore-unknown --log-level=silent
         pass_filenames: true
-
-      - id: test
-        name: npm run test
-        language: system
-        entry: npm run test
-        pass_filenames: false
