@@ -24,6 +24,7 @@ export default function GridEmbedSlice({ slice }: GridEmbedSliceProps) {
             >
               <div
                 suppressHydrationWarning
+                // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
                 dangerouslySetInnerHTML={{ __html: embed?.html ?? "" }}
               />
             </Grid>

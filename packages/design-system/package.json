@@ -103,18 +103,19 @@
     "@bashkim-com/eslint": "*",
     "@bashkim-com/tsconfig": "*",
     "@faker-js/faker": "^10.6.0",
-    "@storybook/nextjs": "10.6.6",
+    "@storybook/nextjs-vite": "11.0.2",
     "@swc/core": "^1.16.22",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.2.1",
     "@vitest/coverage-v8": "^5.1.0",
-    "eslint-plugin-storybook": "10.6.6",
+    "eslint-plugin-storybook": "11.0.2",
     "jsdom": "^31.0.0",
-    "storybook": "10.6.6",
+    "storybook": "11.0.2",
     "typescript": "^6.0.2",
+    "vite": "^8.4.1",
     "vite-plugin-svgr": "^5.2.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

@@ -40,15 +40,17 @@ export default function GridVideoSlice({ slice }: GridVideoSliceProps) {
               key={poster.url}
             >
               <Card variant="outlined">
-                <VideoPlayerLink videoUrl={video.embed_url} title={description}>
-                  <CardActionArea>
-                    <CardMedia component="img" image={poster.url} />
-                    <ListItem>
-                      <ListItemText
-                        primary={<RichTextFormatter field={description} />}
-                      />
-                    </ListItem>
-                  </CardActionArea>
+                <VideoPlayerLink videoUrl={video.embed_url}>
+                  {({ onClick }) => (
+                    <CardActionArea onClick={onClick}>
+                      <CardMedia component="img" image={poster.url} />
+                      <ListItem>
+                        <ListItemText
+                          primary={<RichTextFormatter field={description} />}
+                        />
+                      </ListItem>
+                    </CardActionArea>
+                  )}
                 </VideoPlayerLink>
               </Card>
             </Grid>

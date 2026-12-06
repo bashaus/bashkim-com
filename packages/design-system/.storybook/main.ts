@@ -1,8 +1,8 @@
-// This file has been automatically migrated to valid ESM format by Storybook.
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
-import type { StorybookConfig } from "@storybook/nextjs";
+import type { StorybookConfig } from "@storybook/nextjs-vite";
+import svgr from "vite-plugin-svgr";
 
 const require = createRequire(import.meta.url);
 
@@ -11,51 +11,31 @@ function getAbsolutePath(value: string): string {
 }
 
 const config: StorybookConfig = {
-  stories: ["../src/**/stories.@(ts|tsx)"],
-
-  framework: {
-    name: getAbsolutePath("@storybook/nextjs"),
-    options: {
-      image: {
-        exclude: ["**/*.svg"],
-      },
-    },
-  },
-
   core: {
     disableTelemetry: true,
   },
 
-  async webpackFinal(config) {
-    config.module ??= {};
-    config.module.rules ??= [];
+  framework: {
+    name: getAbsolutePath("@storybook/nextjs-vite"),
+    options: {
+      image: {
+        excludeFiles: ["**/*.svg"],
+      },
+    },
+  },
 
-    config.module.rules.forEach((rule) => {
-      if (
-        rule &&
-        rule !== "..." &&
-        rule.test instanceof RegExp &&
-        rule.test.test(".svg")
-      ) {
-        rule.exclude = /\.svg$/i;
-      }
-    });
+  stories: ["../src/**/stories.@(ts|tsx)"],
+  storySorts: [{ order: ["Home", "*"] }],
 
-    config.module.rules.push({
-      test: /\.svg$/i,
-      issuer: /\.[jt]sx?$/,
-      use: [
-        {
-          loader: "@svgr/webpack",
-          options: {
-            typescript: true,
-            ext: "tsx",
-          },
-        },
+  async viteFinal(config) {
+    const { mergeConfig } = await import("vite");
+    return mergeConfig(config, {
+      plugins: [
+        svgr({
+          include: "**/*.svg",
+        }),
       ],
     });
-
-    return config;
   },
 };
 

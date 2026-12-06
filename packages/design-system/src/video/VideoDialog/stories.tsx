@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { MediaProvider } from "media-chrome/dist/react/media-store.js";
 import { fn } from "storybook/test";
 

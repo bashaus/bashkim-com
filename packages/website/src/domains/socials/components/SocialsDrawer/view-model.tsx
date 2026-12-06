@@ -1,13 +1,9 @@
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 export const useSocialsDrawerViewModel = () => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const router = useRouter();
-
-  useEffect(() => {
-    setOpen(true);
-  }, []);
 
   const handleClose = useCallback(() => {
     setOpen(false);

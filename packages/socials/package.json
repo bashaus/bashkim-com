@@ -7,7 +7,7 @@
   },
   "main": "./src/index.ts",
   "scripts": {
-    "codegen": "TS_NODE_TRANSPILE_ONLY=true graphql-codegen --config codegen.ts",
+    "codegen": "graphql-codegen --config codegen.ts",
     "codegen:dev": "npm run codegen -- --watch",
     "compile": "tsc --project tsconfig.build.json",
     "dev": "npm run compile -- --watch",
@@ -22,6 +22,7 @@
     "fast-xml-parser": "^5.12.1",
     "graphql": "^16.13.2",
     "lodash.groupby": "^4.6.0",
+    "rxjs": "^7.8.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -32,6 +33,6 @@
     "@types/lodash.groupby": "^4.6.9",
     "@vitest/coverage-v8": "^5.1.0",
     "dotenv": "^18.0.9",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

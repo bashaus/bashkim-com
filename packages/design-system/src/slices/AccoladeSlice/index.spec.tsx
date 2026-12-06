@@ -31,9 +31,9 @@ describe("<AccoladeSlice />", () => {
 
     const { getByText } = render(
       <NextIntlClientProvider locale="en">
-        <LinkResolverContext.Provider value={() => "/"}>
+        <LinkResolverContext value={() => "/"}>
           <AccoladeSlice slice={slice} />,
-        </LinkResolverContext.Provider>
+        </LinkResolverContext>
       </NextIntlClientProvider>,
     );
 

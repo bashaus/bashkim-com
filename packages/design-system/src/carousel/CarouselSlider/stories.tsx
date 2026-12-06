@@ -1,5 +1,5 @@
 import Container from "@mui/material/Container";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import CarouselProvider from "../CarouselProvider";
 import CarouselViewport from "../CarouselViewport";

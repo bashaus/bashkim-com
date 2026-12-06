@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { placeholderImage } from "placeholder-image-data-url-svg";
 
 import TitlePartial, { TitlePartialProps } from ".";

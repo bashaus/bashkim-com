@@ -1,6 +1,7 @@
 # Folder names
 .next/
 coverage/
+lhci-results/
 test-results/
 dist/
 gql/

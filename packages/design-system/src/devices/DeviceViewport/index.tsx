@@ -1,5 +1,5 @@
-import { MotionProps, useMotionValue, useTransform } from "motion/react";
-import { useEffect, useRef } from "react";
+import { MotionProps, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 import { useScrollLock } from "../../scroll-lock/ScrollLockContainer/context";
 import * as S from "./styles";
@@ -15,39 +15,44 @@ export default function DeviceViewport({
   const figureRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
-  const scrollRangeRatio = useMotionValue(0);
+  const [scrollRangeRatio, setScrollRangeRatio] = useState(0);
 
   useEffect(() => {
-    if (!figureRef.current || !viewportRef.current) return;
+    const figureEl = figureRef.current;
+    const viewportEl = viewportRef.current;
+    if (!figureEl || !viewportEl) return;
 
     const calculateRatio = () => {
-      const figureHeight =
-        figureRef.current?.getBoundingClientRect().height || 0;
-      const viewportHeight =
-        viewportRef.current?.getBoundingClientRect().height || 0;
+      const figureHeight = figureEl.getBoundingClientRect().height;
+      const viewportHeight = viewportEl.getBoundingClientRect().height;
 
       if (figureHeight > 0) {
-        const ratio = (figureHeight - viewportHeight) / figureHeight;
-        scrollRangeRatio.set(ratio);
+        const ratio = Math.max(
+          0,
+          (figureHeight - viewportHeight) / figureHeight,
+        );
+        setScrollRangeRatio(ratio);
       }
     };
 
+    calculateRatio();
+
     const observer = new ResizeObserver(calculateRatio);
-    observer.observe(figureRef.current);
-    observer.observe(viewportRef.current);
+    observer.observe(figureEl);
+    observer.observe(viewportEl);
 
     return () => observer.disconnect();
-  }, [scrollRangeRatio]);
+  }, []);
 
-  const translateY = useTransform(scrollYProgress, (progress) => {
-    const ratio = scrollRangeRatio.get();
-    const currentPercent = progress * (-ratio * 100);
-    return `${currentPercent}%`;
-  });
+  const y = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0%", `${-scrollRangeRatio * 100}%`],
+  );
 
   return (
     <S.Viewport ref={viewportRef} {...restProps}>
-      <S.Figure ref={figureRef} style={{ translateY }}>
+      <S.Figure ref={figureRef} style={{ y }}>
         {children}
       </S.Figure>
     </S.Viewport>

@@ -19,7 +19,8 @@
     "codegen": "turbo run codegen",
     "compile": "turbo run compile",
     "dev": "turbo run dev codegen:dev",
-    "lint": "eslint . && turbo run lint",
+    "lint": "turbo run lint",
+    "lint:root": "eslint .",
     "prepare": "pre-commit install || true",
     "storybook:build": "turbo run storybook:build",
     "test": "turbo run test",
@@ -32,19 +33,26 @@
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true
   },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  },
   "devDependencies": {
     "@bashkim-com/eslint": "*",
     "@swc/core": "^1.16.22",
     "@turbo/gen": "^2.11.10",
     "@types/node": "^26.6.6",
-    "eslint": "^9.39.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
     "npm-check-updates": "^23.1.1",
     "prettier": "3.9.10",
     "prettier-plugin-packagejson": "3.1.0",
     "sass": "^1.108.0",
     "ts-node": "^10.9.2",
-    "turbo": "^2.11.11",
-    "typescript": "^6.0.2"
+    "turbo": "^2.11.14",
+    "typescript": "^6.0.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "npm@11.7.0"
 }

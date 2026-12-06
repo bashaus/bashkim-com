@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import Typography from "@mui/material/Typography";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { placeholderImage } from "placeholder-image-data-url-svg";
 
 import ScrollLockContainer from "../../scroll-lock/ScrollLockContainer";

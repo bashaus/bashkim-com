@@ -1,16 +1,18 @@
-import { fixupConfigRules } from "@eslint/compat";
-import { FlatCompat } from "@eslint/eslintrc";
+import path from "node:path";
+
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import { importX } from "eslint-plugin-import-x";
 import prettierPlugin from "eslint-plugin-prettier/recommended";
 import promisePlugin from "eslint-plugin-promise";
 import simpleImportSortPlugin from "eslint-plugin-simple-import-sort";
 import sonarjsPlugin from "eslint-plugin-sonarjs";
+import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const flatCompat = new FlatCompat();
+const repoRoot = path.resolve(import.meta.dirname, "../../");
 
-export default defineConfig(
+export default [
   /* eslint */
   js.configs.recommended,
   {
@@ -22,9 +24,21 @@ export default defineConfig(
       "test-results/*",
     ],
   },
+
   {
     rules: {
       curly: "error",
+    },
+  },
+
+  /* cjs */
+  {
+    files: ["**/*.cjs", ".*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
     },
   },
 
@@ -59,9 +73,38 @@ export default defineConfig(
     },
   },
 
-  /* eslint-plugin-import */
-  ...fixupConfigRules(flatCompat.plugins("import")),
+  /* eslint-plugin-import-x */
+  importX.flatConfigs.recommended,
+  importX.flatConfigs.typescript,
   {
+    rules: {
+      "import-x/no-named-as-default-member": "off",
+    },
+    settings: {
+      // 1. Disable the legacy 'node' resolver string from flatConfigs.recommended
+      "import-x/resolver": null,
+
+      // 2. Use the modern resolver-next array with TypeScript + built-in Node resolver
+      "import-x/resolver-next": [
+        createTypeScriptImportResolver({
+          alwaysTryTypes: true,
+          project: [
+            path.join(repoRoot, "tsconfig.json"),
+            path.join(repoRoot, "packages/*/tsconfig.json"),
+            path.join(repoRoot, "apps/*/tsconfig.json"),
+            path.join(repoRoot, "turbo/*/tsconfig.json"),
+          ],
+        }),
+        importX.createNodeResolver(),
+      ],
+    },
+  },
+
+  // If you have custom rules configured as 'import/...', alias the plugin key as 'import' so you don't have to rename every rule:
+  {
+    plugins: {
+      import: importX,
+    },
     rules: {
       "import/first": "error",
       "import/newline-after-import": "error",
@@ -74,4 +117,4 @@ export default defineConfig(
 
   /* eslint-plugin-prettier */
   prettierPlugin,
-);
+];

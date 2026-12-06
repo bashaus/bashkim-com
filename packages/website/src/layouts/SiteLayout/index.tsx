@@ -19,12 +19,12 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
     <SiteSettingsProvider>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <LinkResolverContext.Provider value={linkResolver}>
+        <LinkResolverContext value={linkResolver}>
           <NavigationProvider>
             {children}
             <GridLines />
           </NavigationProvider>
-        </LinkResolverContext.Provider>
+        </LinkResolverContext>
         <ToastController />
       </ThemeProvider>
     </SiteSettingsProvider>

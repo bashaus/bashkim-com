@@ -25,6 +25,12 @@ export default function SocialsDrawerView({
       variant="temporary"
       open={open}
       onClose={handleClose}
+      slotProps={{
+        transition: {
+          appear: true,
+          onExited: handleExited,
+        },
+      }}
       onTransitionExited={handleExited}
     >
       {children}

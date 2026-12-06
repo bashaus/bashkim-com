@@ -1,4 +1,4 @@
-import { Children, isValidElement, PropsWithChildren } from "react";
+import { isValidElement, PropsWithChildren } from "react";
 
 import { useCarousel } from "../CarouselProvider/context";
 import * as S from "./styles";
@@ -11,11 +11,7 @@ export default function CarouselViewport({ children }: CarouselViewportProps) {
   return (
     <S.Viewport ref={emblaRef}>
       <S.Container>
-        {Children.map(children, (child) =>
-          isValidElement(child) ? (
-            <S.Slide key={child.key}>{child}</S.Slide>
-          ) : null,
-        )}
+        {isValidElement(children) && <S.Slide>{children}</S.Slide>}
       </S.Container>
     </S.Viewport>
   );

@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Slider, { SliderProps } from "@mui/material/Slider";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   component: Slider,

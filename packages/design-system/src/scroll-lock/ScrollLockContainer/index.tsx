@@ -24,10 +24,10 @@ export default function ScrollLockContainer({
   const value = useMemo(() => ({ scrollYProgress }), [scrollYProgress]);
 
   return (
-    <ScrollLockContext.Provider value={value}>
+    <ScrollLockContext value={value}>
       <S.Container ref={containerRef}>
         <S.StickyWrapper style={{ minHeight }}>{children}</S.StickyWrapper>
       </S.Container>
-    </ScrollLockContext.Provider>
+    </ScrollLockContext>
   );
 }

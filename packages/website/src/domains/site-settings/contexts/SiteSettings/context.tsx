@@ -1,4 +1,4 @@
-import { createContext, Dispatch, useContext } from "react";
+import { createContext, Dispatch, use } from "react";
 
 import { SiteSettingsActionType } from "./actions";
 import { SiteSettingsState, siteSettingsStateInitial } from "./state";
@@ -15,6 +15,6 @@ const SiteSettingsContext = createContext<SiteSettingsContextType>({
   },
 });
 
-export const useSiteSettings = () => useContext(SiteSettingsContext);
+export const useSiteSettings = () => use(SiteSettingsContext);
 
 export default SiteSettingsContext;

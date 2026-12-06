@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import CarouselProvider from "../CarouselProvider";
 import CarouselViewport, { CarouselViewportProps } from ".";

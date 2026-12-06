@@ -20,8 +20,6 @@ export default function NavigationProvider({
   );
 
   return (
-    <NavigationContext.Provider value={providerValue}>
-      {children}
-    </NavigationContext.Provider>
+    <NavigationContext value={providerValue}>{children}</NavigationContext>
   );
 }

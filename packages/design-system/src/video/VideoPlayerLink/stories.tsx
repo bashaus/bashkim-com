@@ -1,5 +1,5 @@
 import Link from "@mui/material/Link";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import VideoPlayerLink from ".";
 

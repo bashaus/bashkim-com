@@ -1,10 +1,9 @@
 {
-  "$schema": "https://v2-11-11.turborepo.dev/schema.json",
+  "$schema": "https://v2-11-14.turborepo.dev/schema.json",
   "ui": "tui",
   "globalDependencies": ["**/.env", "package.json", "package-lock.json"],
   "tasks": {
     "codegen": {
-      "env": ["TS_NODE_TRANSPILE_ONLY"],
       "inputs": ["src/**/*.ts", "!**/gql/**/*.ts"],
       "outputs": ["**/gql/**/*.ts"]
     },
@@ -25,7 +24,22 @@
     },
 
     "lint": {
-      "inputs": ["**/*.ts", "**/*.tsx", "**/*.mjs", "**/*.js"]
+      "inputs": ["**/*.ts", "**/*.tsx", "**/*.mjs", "**/*.js"],
+      "with": ["//#lint:root"]
+    },
+
+    "//#lint:root": {
+      "inputs": [
+        "*.ts",
+        "*.tsx",
+        "*.mjs",
+        "*.js",
+        "*.cjs",
+        "!packages/**",
+        "!coverage/*",
+        "!lhci-results/*",
+        "!packages/*"
+      ]
     },
 
     "test": {
