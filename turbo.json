@@ -24,6 +24,7 @@
     },
 
     "lint": {
+      "dependsOn": ["^compile"],
       "inputs": ["**/*.ts", "**/*.tsx", "**/*.mjs", "**/*.js"],
       "with": ["//#lint:root"]
     },
