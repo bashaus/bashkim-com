@@ -5,7 +5,7 @@ export const ExhibitionSliceTypePrimary = graphql(`
     __typename
     exhibition_slice_type_name
     exhibition_slice_type_link {
-      ...PrismicExternalLink
+      ...PrismicLinkable
     }
     exhibition_slice_type_opening_date
     exhibition_slice_type_closing_date

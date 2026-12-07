@@ -1,8 +1,5 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import type {
-  Case_Study,
-  PortfolioPageFeaturedModelFragment,
-} from "@bashkim-com/prismic-dal";
+import type { PortfolioPageFeaturedModelFragment } from "@bashkim-com/prismic-dal";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
@@ -29,9 +26,15 @@ export default function PortfolioFeaturedCaseStudies({
     <Container>
       <Grid container spacing={2}>
         {featured.map((feature) => {
-          const title = feature.featured_title;
-          const description = feature.featured_description;
-          const caseStudy = feature.featured_case_study as Case_Study;
+          const {
+            featured_title: title,
+            featured_description: description,
+            featured_case_study: caseStudy,
+          } = feature;
+
+          if (!caseStudy) {
+            return null;
+          }
 
           return (
             <Grid

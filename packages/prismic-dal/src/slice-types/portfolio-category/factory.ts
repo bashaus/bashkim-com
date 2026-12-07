@@ -1,34 +1,27 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
+import { caseStudyPageModelFactory } from "../../factories";
 import {
   PortfolioCategorySliceTypeFieldFragment,
   PortfolioCategorySliceTypeFragment,
   PortfolioCategorySliceTypePrimaryFragment,
 } from "../../gql/graphql";
 import { prismicHeading2Factory } from "../../prismic/heading/factory";
-import { prismicImageIconFactory } from "../../prismic/image/factory";
-import { prismicMetaFactory } from "../../prismic/meta/factory";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
 
 export const portfolioCategorySliceFieldFactory =
-  Factory.define<PortfolioCategorySliceTypeFieldFragment>(({ sequence }) => {
-    return {
-      __typename:
-        "Portfolio_pagePortfolio_categoriesPortfoliocategoryslicetypeFields",
-      portfolio_category_case_study: {
-        __typename: "Case_study",
-        _meta: prismicMetaFactory.build({
-          type: "case_study",
-          uid: `case-study-${sequence}`,
-        }),
-
-        meta_title: faker.lorem.words(3),
-        meta_description: faker.lorem.sentence(),
-        image_icon: prismicImageIconFactory.build(),
-      },
-    };
-  });
+  Factory.define<PortfolioCategorySliceTypeFieldFragment>(
+    ({ associations }) => {
+      return {
+        __typename:
+          "Portfolio_pagePortfolio_categoriesPortfoliocategoryslicetypeFields",
+        portfolio_category_case_study:
+          associations.portfolio_category_case_study ??
+          caseStudyPageModelFactory.build(),
+      };
+    },
+  );
 
 export const portfolioCategorySlicePrimaryFactory =
   Factory.define<PortfolioCategorySliceTypePrimaryFragment>(() => {

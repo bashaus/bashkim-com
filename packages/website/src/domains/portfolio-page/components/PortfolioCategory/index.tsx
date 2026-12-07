@@ -1,8 +1,8 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
 import SubtitlePartial from "@bashkim-com/design-system/SubtitlePartial";
-import type {
-  Case_Study,
-  PortfolioCategorySliceTypeFragment,
+import {
+  isCaseStudy,
+  type PortfolioCategorySliceTypeFragment,
 } from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -33,7 +33,10 @@ export default function PortfolioCategory({
         <Container>
           <Grid container columnSpacing={2}>
             {fields.map(({ portfolio_category_case_study }) => {
-              const caseStudy = portfolio_category_case_study as Case_Study;
+              const caseStudy = portfolio_category_case_study;
+              if (!isCaseStudy(caseStudy)) {
+                return null;
+              }
 
               return (
                 <Grid

@@ -6,7 +6,7 @@ export const AccoladeSliceTypeField = graphql(`
     accolade_slice_type_award_place
     accolade_slice_type_award_category
     accolade_slice_type_award_link {
-      ...PrismicExternalLink
+      ...PrismicLinkable
     }
   }
 `);

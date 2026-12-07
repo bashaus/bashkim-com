@@ -5,14 +5,7 @@ export const PortfolioCategorySliceTypeField = graphql(`
     __typename
     portfolio_category_case_study {
       ... on Case_study {
-        _meta {
-          id
-          uid
-        }
-
-        meta_title
-        meta_description
-        image_icon
+        ...CaseStudyDetailsModel
       }
     }
   }

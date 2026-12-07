@@ -2,14 +2,14 @@ import { faker } from "@faker-js/faker";
 import { DeepPartial, Factory } from "fishery";
 import { Required } from "utility-types";
 
-import { Meta } from "../../gql/graphql";
+import { MetaModelFragment } from "../../gql/graphql";
 import { prismicDateTimeFactory } from "../date-time/factory";
 
 export const prismicMetaFactory = Factory.define<
-  Meta,
+  MetaModelFragment,
   never,
-  Meta,
-  Required<DeepPartial<Meta>, "type">
+  MetaModelFragment,
+  Required<DeepPartial<MetaModelFragment>, "type">
 >(() => {
   return {
     __typename: "Meta",

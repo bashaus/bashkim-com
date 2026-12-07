@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
-import { prismicExternalLinkFactory } from "../../factories";
+import { prismicLinkableFactory } from "../../factories";
 import {
   ExhibitionSliceTypeFragment,
   ExhibitionSliceTypePrimaryFragment,
@@ -15,7 +15,7 @@ export const exhibitionSlicePrimaryFactory =
     return {
       __typename: "Case_studyExhibitionsExhibitionslicetypePrimary",
       exhibition_slice_type_name: [prismicHeading3Factory.build()],
-      exhibition_slice_type_link: prismicExternalLinkFactory.build(),
+      exhibition_slice_type_link: prismicLinkableFactory.build(),
       exhibition_slice_type_opening_date: prismicDateTimeFactory.build(
         undefined,
         { transient: { days: 5 } },

@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
-import { prismicExternalLinkFactory } from "../../factories";
+import { prismicLinkableFactory } from "../../factories";
 import {
   AccoladeSliceTypeFieldFragment,
   AccoladeSliceTypeFragment,
@@ -22,7 +22,7 @@ export const accoladeSliceFieldFactory =
     return {
       __typename: "Case_studyAccoladesAccoladeslicetypeFields",
       accolade_slice_type_award_place,
-      accolade_slice_type_award_link: prismicExternalLinkFactory.build(),
+      accolade_slice_type_award_link: prismicLinkableFactory.build(),
       accolade_slice_type_award_category: [
         prismicParagraphFactory.build({
           text: `Award - ${accolade_slice_type_award_place}`,

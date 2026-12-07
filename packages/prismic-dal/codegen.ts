@@ -41,6 +41,9 @@ const config: CodegenConfig = {
         documentMode: "documentNode",
         fragmentMasking: false,
       },
+      config: {
+        defaultScalarType: "any",
+      },
     },
   },
 };

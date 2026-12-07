@@ -4,7 +4,7 @@ export const CaseStudyPageModel = graphql(`
   fragment CaseStudyPageModel on Case_study {
     __typename
     _meta {
-      uid
+      ...MetaModel
     }
 
     meta_title

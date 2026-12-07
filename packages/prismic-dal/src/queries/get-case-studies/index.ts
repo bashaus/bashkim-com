@@ -6,7 +6,7 @@ export const GetCaseStudies = graphql(`
       edges {
         node {
           _meta {
-            uid
+            ...MetaModel
           }
         }
       }

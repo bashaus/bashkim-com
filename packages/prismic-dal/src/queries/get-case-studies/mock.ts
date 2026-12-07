@@ -13,7 +13,6 @@ export const getCaseStudiesHandler = prismicLink.query<GetCaseStudiesQuery>(
           edges: [
             {
               node: {
-                __typename: "Case_study",
                 _meta: prismicMetaFactory.build({
                   type: "case_study",
                   uid: "case-study",
