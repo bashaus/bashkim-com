@@ -2,10 +2,11 @@ import { useLinkResolver } from "@bashkim-com/design-system/LinkResolver";
 import {
   CollaboratorSliceTypeFragment,
   isPeer,
+  linkableToPrismicLink,
 } from "@bashkim-com/prismic-dal";
 import MuiLink from "@mui/material/Link";
 import ListItemText from "@mui/material/ListItemText";
-import { asLink, LinkField } from "@prismicio/client";
+import { asLink } from "@prismicio/client";
 
 export type CollaboratorSliceProps = Readonly<{
   slice: CollaboratorSliceTypeFragment;
@@ -30,7 +31,8 @@ export default function CollaboratorSlice({ slice }: CollaboratorSliceProps) {
   }
 
   const { peer_name: name, peer_website: website } = peer;
-  const url = asLink(website as LinkField, { linkResolver }) ?? undefined;
+  const url =
+    asLink(linkableToPrismicLink(website), { linkResolver }) ?? undefined;
 
   return (
     <ListItemText

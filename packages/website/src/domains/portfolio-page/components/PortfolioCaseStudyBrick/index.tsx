@@ -1,4 +1,4 @@
-import type { Case_Study } from "@bashkim-com/prismic-dal";
+import type { CaseStudyPageModelFragment } from "@bashkim-com/prismic-dal";
 import Image from "next/image";
 
 import { Link } from "@/i18n/navigation";
@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import * as S from "./styles";
 
 export type PortfolioCaseStudyBrickProps = Readonly<{
-  caseStudy: Case_Study;
+  caseStudy: CaseStudyPageModelFragment;
 }>;
 
 export default function PortfolioCaseStudyBrick({

@@ -4,8 +4,8 @@
   "globalDependencies": ["**/.env", "package.json", "package-lock.json"],
   "tasks": {
     "codegen": {
-      "inputs": ["src/**/*.ts", "!**/gql/**/*.ts"],
-      "outputs": ["**/gql/**/*.ts"]
+      "inputs": ["src/**/*.ts", "codegen.ts", "!**/gql/**/*.ts"],
+      "outputs": ["src/gql/**"]
     },
 
     "codegen:dev": {
@@ -36,10 +36,9 @@
         "*.mjs",
         "*.js",
         "*.cjs",
-        "!packages/**",
         "!coverage/*",
         "!lhci-results/*",
-        "!packages/*"
+        "!packages/**"
       ]
     },
 

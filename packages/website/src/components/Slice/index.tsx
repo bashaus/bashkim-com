@@ -1,9 +1,9 @@
-import { Case_StudyBody } from "@bashkim-com/prismic-dal";
+import { SliceModelFragment } from "@bashkim-com/prismic-dal";
 import dynamic from "next/dynamic";
 import { ComponentType } from "react";
 
 const SliceTypeComponentMap: Record<
-  NonNullable<Case_StudyBody["type"]>,
+  NonNullable<SliceModelFragment["type"]>,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ComponentType<any>
 > = {
@@ -53,7 +53,7 @@ const SliceTypeComponentMap: Record<
 };
 
 export type SliceProps = Readonly<{
-  slice: Case_StudyBody;
+  slice: SliceModelFragment;
 }>;
 
 export default function Slice(props: SliceProps) {

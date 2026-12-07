@@ -26,6 +26,13 @@ const config: CodegenConfig = {
         documentMode: "documentNode",
         fragmentMasking: false,
       },
+      config: {
+        scalars: {
+          URI: "string",
+          DateTime: "string",
+          HTML: "string",
+        },
+      },
     },
   },
 };

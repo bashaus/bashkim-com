@@ -9,8 +9,7 @@ export const PortfolioPageFeaturedModel = graphql(`
     featured_case_study {
       ... on Case_study {
         _meta {
-          id
-          uid
+          ...MetaModel
         }
 
         image_icon

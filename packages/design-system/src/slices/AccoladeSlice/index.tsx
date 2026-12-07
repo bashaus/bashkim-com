@@ -1,12 +1,15 @@
 import { useLinkResolver } from "@bashkim-com/design-system/LinkResolver";
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { AccoladeSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  AccoladeSliceTypeFragment,
+  linkableToPrismicLink,
+} from "@bashkim-com/prismic-dal";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import ListItemButton from "@mui/material/ListItemButton";
 import Typography from "@mui/material/Typography";
-import { asLink, LinkField } from "@prismicio/client";
+import { asLink } from "@prismicio/client";
 
 import DateFormatter from "../../formatters/DateFormatter";
 import * as S from "./styles";
@@ -63,7 +66,8 @@ export default function AccoladeSlice({ slice }: AccoladeSliceProps) {
             } = field;
 
             const awardHref =
-              asLink(awardLink as LinkField, { linkResolver }) ?? undefined;
+              asLink(linkableToPrismicLink(awardLink), { linkResolver }) ??
+              undefined;
 
             return (
               <Grid

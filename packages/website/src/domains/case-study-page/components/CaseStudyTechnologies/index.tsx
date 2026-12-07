@@ -1,7 +1,4 @@
-import type {
-  CaseStudyPageModelFragment,
-  Technology,
-} from "@bashkim-com/prismic-dal";
+import type { CaseStudyPageModelFragment } from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 
@@ -30,7 +27,7 @@ export default function CaseStudyTechnologies({
             return null;
           }
 
-          const technology = info_technology.info_technology as Technology;
+          const technology = info_technology.info_technology;
           const name = technology.technology_name;
           const icon = technology.technology_icon;
 

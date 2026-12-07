@@ -3,18 +3,16 @@
   "extends": ["//"],
   "tasks": {
     "codegen": {
-      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "../../.env*"],
+      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"],
+      "outputs": ["src/github/gql/**"]
     },
-
     "compile": {
-      "dependsOn": ["codegen"],
-      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"]
+      "dependsOn": ["codegen"]
     },
-
     "lint": {
       "dependsOn": ["codegen"]
     },
-
     "test": {
       "dependsOn": ["codegen"]
     }

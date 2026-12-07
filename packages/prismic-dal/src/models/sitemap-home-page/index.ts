@@ -4,8 +4,7 @@ export const SitemapHomePageModel = graphql(`
   fragment SitemapHomePageModel on Home_page {
     __typename
     _meta {
-      uid
-      lastPublicationDate
+      ...MetaModel
     }
 
     sitemap_changefreq

@@ -1,11 +1,11 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
-import { Technology } from "../../gql/graphql";
+import { TechnologyModelFragment } from "../../gql/graphql";
 import { prismicImageIconFactory } from "../../prismic/image/factory";
 import { prismicMetaFactory } from "../../prismic/meta/factory";
 
-export const technologyModelFactory = Factory.define<Technology>(
+export const technologyModelFactory = Factory.define<TechnologyModelFragment>(
   ({ associations, sequence }) => {
     return {
       __typename: "Technology",

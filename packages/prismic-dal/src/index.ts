@@ -4,6 +4,7 @@ export type * from "./gql/graphql";
 /* models */
 
 export * from "./models/case-study-body";
+export * from "./models/case-study-details";
 export * from "./models/case-study-page";
 export * from "./models/home-page";
 export * from "./models/peer";
@@ -12,7 +13,12 @@ export * from "./models/portfolio-page-featured";
 export * from "./models/sitemap-case-study";
 export * from "./models/sitemap-home-page";
 export * from "./models/sitemap-portfolio-page";
+export * from "./models/slice";
 export * from "./models/technology";
+
+/* prismic */
+
+export * from "./prismic/linkable";
 
 /* queries */
 

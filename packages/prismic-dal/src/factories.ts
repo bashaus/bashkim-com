@@ -4,9 +4,9 @@ export * from "./prismic/date/factory";
 export * from "./prismic/date-time/factory";
 export * from "./prismic/embed-rich/factory";
 export * from "./prismic/embed-video/factory";
-export * from "./prismic/external-link/factory";
 export * from "./prismic/heading/factory";
 export * from "./prismic/image/factory";
+export * from "./prismic/linkable/factory";
 export * from "./prismic/meta/factory";
 export * from "./prismic/paragraph/factory";
 
