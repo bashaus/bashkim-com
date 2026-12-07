@@ -1,5 +1,5 @@
 import { MotionValue } from "motion/react";
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 
 export type ScrollLockContextValue = {
   scrollYProgress: MotionValue<number>;
@@ -10,7 +10,7 @@ export const ScrollLockContext = createContext<
 >(undefined);
 
 export function useScrollLock() {
-  const context = useContext(ScrollLockContext);
+  const context = use(ScrollLockContext);
   if (!context) {
     throw new Error("useScrollProgress must be used within ScrollProvider");
   }

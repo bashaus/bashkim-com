@@ -1,5 +1,4 @@
-import { EmblaCarouselType } from "embla-carousel";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import { useCarousel } from "../CarouselProvider/context";
 
@@ -13,9 +12,6 @@ type UsePrevNextButtonsType = {
 export const useCarouselButtons = (): UsePrevNextButtonsType => {
   const [, emblaApi] = useCarousel();
 
-  const [prevDisabled, setPrevDisabled] = useState(true);
-  const [nextDisabled, setNextDisabled] = useState(true);
-
   const onPrev = useCallback(() => {
     emblaApi?.scrollPrev();
   }, [emblaApi]);
@@ -24,16 +20,29 @@ export const useCarouselButtons = (): UsePrevNextButtonsType => {
     emblaApi?.scrollNext();
   }, [emblaApi]);
 
-  const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-    setPrevDisabled(!emblaApi.canScrollPrev());
-    setNextDisabled(!emblaApi.canScrollNext());
-  }, []);
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      if (!emblaApi) return () => {};
 
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect(emblaApi);
-    emblaApi.on("reInit", onSelect).on("select", onSelect);
-  }, [emblaApi, onSelect]);
+      emblaApi.on("reInit", callback).on("select", callback);
+      return () => {
+        emblaApi.off("reInit", callback).off("select", callback);
+      };
+    },
+    [emblaApi],
+  );
+
+  const prevDisabled = useSyncExternalStore(
+    subscribe,
+    () => !(emblaApi?.canScrollPrev() ?? false),
+    () => true,
+  );
+
+  const nextDisabled = useSyncExternalStore(
+    subscribe,
+    () => !(emblaApi?.canScrollNext() ?? false),
+    () => true,
+  );
 
   return {
     prevDisabled,

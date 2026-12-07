@@ -1,40 +1,20 @@
 // @ts-check
 
-import { defineConfig } from "eslint/config";
+import eslintReact from "@eslint-react/eslint-plugin";
 import muiPathImportsPlugin from "eslint-plugin-mui-path-imports";
-import pluginReact from "eslint-plugin-react";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 
 import base from "./base.mjs";
 
-export default defineConfig(
-  base,
+export default [
+  ...base,
 
   /* eslint-plugin-react */
-  {
-    ...pluginReact.configs.flat.recommended,
-    languageOptions: {
-      ...pluginReact.configs.flat.recommended.languageOptions,
-    },
-  },
+  eslintReact.configs["recommended-typescript"],
   {
     rules: {
-      "react/no-array-index-key": "error",
-      "react/jsx-curly-brace-presence": "error",
-      "react/jsx-uses-react": "off",
-      "react/prefer-read-only-props": "error",
-      "react/react-in-jsx-scope": "off",
-      "react/no-unescaped-entities": [
-        "error",
-        {
-          forbid: [
-            { char: ">", alternatives: ["&gt;"] },
-            { char: "}", alternatives: ["&#125;"] },
-            { char: "’", alternatives: ["&apos;"] },
-            { char: '"', alternatives: ["&quot;"] },
-          ],
-        },
-      ],
+      "@eslint-react/no-array-index-key": "error",
+      "@eslint-react/immutability": "error",
     },
   },
 
@@ -81,4 +61,4 @@ export default defineConfig(
       ],
     },
   },
-);
+];

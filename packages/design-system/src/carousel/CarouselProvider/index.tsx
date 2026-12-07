@@ -30,9 +30,7 @@ export default function CarouselProvider({
         "--slide-spacing": slideSpacing,
       }}
     >
-      <CarouselContext.Provider value={embla}>
-        {children}
-      </CarouselContext.Provider>
+      <CarouselContext value={embla}>{children}</CarouselContext>
     </Box>
   );
 }

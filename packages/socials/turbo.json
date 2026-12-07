@@ -1,14 +1,14 @@
 {
-  "$schema": "https://v2-11-11.turborepo.dev/schema.json",
+  "$schema": "https://v2-11-14.turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
     "codegen": {
-      "env": ["GITHUB_TOKEN"]
+      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"]
     },
 
     "compile": {
       "dependsOn": ["codegen"],
-      "env": ["GITHUB_TOKEN"]
+      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"]
     },
 
     "lint": {

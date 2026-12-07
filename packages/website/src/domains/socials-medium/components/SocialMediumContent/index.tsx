@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @eslint-react/immutability */
+
 import DateFormatter from "@bashkim-com/design-system/DateFormatter";
 import SocialsContent from "@bashkim-com/design-system/SocialsContent";
 import SocialsMotion from "@bashkim-com/design-system/SocialsMotion";

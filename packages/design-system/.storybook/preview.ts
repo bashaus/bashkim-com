@@ -12,10 +12,4 @@ export const parameters = {
       date: /(^date$|Date$|At$)/,
     },
   },
-
-  options: {
-    storySort: {
-      order: ["Home", "*"],
-    },
-  },
 };

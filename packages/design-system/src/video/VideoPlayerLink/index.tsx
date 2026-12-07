@@ -1,29 +1,19 @@
 import { MediaProvider } from "media-chrome/react/media-store";
-import {
-  Children,
-  cloneElement,
-  isValidElement,
-  PropsWithChildren,
-  ReactNode,
-  useCallback,
-  useState,
-} from "react";
+import { ReactNode, useCallback, useState } from "react";
 
 import VideoDialog from "../VideoDialog/load";
 
-export type VideoPlayerLinkProps = Readonly<
-  PropsWithChildren<{
-    /**
-     * The URL of the video to display in a dialog
-     */
-    videoUrl: string;
+export type VideoPlayerLinkProps = Readonly<{
+  /**
+   * Render function receiving the click handler to open the video dialog
+   */
+  children: (props: { onClick: () => void }) => ReactNode;
 
-    /**
-     * The title or description of the video
-     */
-    title?: ReactNode;
-  }>
->;
+  /**
+   * The URL of the video to display in a dialog
+   */
+  videoUrl: string;
+}>;
 
 export default function VideoPlayerLink({
   children,
@@ -39,14 +29,9 @@ export default function VideoPlayerLink({
     setOpen(false);
   }, []);
 
-  const child = Children.only(children);
-  const signifier = isValidElement<{ onClick: () => void }>(child)
-    ? cloneElement(child, { onClick: handleDialogOpen })
-    : null;
-
   return (
     <>
-      {signifier}
+      {children({ onClick: handleDialogOpen })}
       <MediaProvider>
         <VideoDialog open={open} onClose={handleDialogClose} url={videoUrl} />
       </MediaProvider>

@@ -1,5 +1,5 @@
 import { captionedVideoSliceFactory } from "@bashkim-com/prismic-dal/factories";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import CaptionedVideoSlice from ".";
 

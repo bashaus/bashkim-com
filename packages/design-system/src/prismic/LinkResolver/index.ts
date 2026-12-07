@@ -1,5 +1,5 @@
 import { LinkResolverFunction } from "@prismicio/client";
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 
 export class LinkResolverNotImplementedError extends Error {
   constructor() {
@@ -14,6 +14,6 @@ const LinkResolverDefault: LinkResolverFunction = () => {
 const LinkResolverContext =
   createContext<LinkResolverFunction>(LinkResolverDefault);
 
-export const useLinkResolver = () => useContext(LinkResolverContext);
+export const useLinkResolver = () => use(LinkResolverContext);
 
 export default LinkResolverContext;

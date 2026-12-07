@@ -1,12 +1,12 @@
 import { createTheme } from "@mui/material/styles";
 
-import MuiNextLink from "@/libraries/material-ui/link";
+import { Link } from "@/i18n/navigation";
 
 const MuiButtonBaseTheme = createTheme({
   components: {
     MuiButtonBase: {
       defaultProps: {
-        LinkComponent: MuiNextLink,
+        LinkComponent: Link,
       },
     },
   },

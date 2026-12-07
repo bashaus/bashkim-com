@@ -1,5 +1,5 @@
 import Button from "@mui/material/Button";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   component: Button,

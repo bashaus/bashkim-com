@@ -1,5 +1,4 @@
-import { EmblaCarouselType } from "embla-carousel";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
 
 import { useCarousel } from "../CarouselProvider/context";
 
@@ -11,32 +10,59 @@ type UseCarouselPaginationType = {
 
 export const useCarouselPagination = (): UseCarouselPaginationType => {
   const [, emblaApi] = useCarousel();
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState<Array<number>>([]);
+  const snapsCacheRef = useRef<Array<number>>([]);
 
   const onChange = useCallback(
     (index: number) => {
-      if (!emblaApi) return;
-      emblaApi.scrollTo(index);
+      emblaApi?.scrollTo(index);
     },
     [emblaApi],
   );
 
-  const onInit = useCallback((emblaApi: EmblaCarouselType) => {
-    setScrollSnaps(emblaApi.scrollSnapList());
-  }, []);
+  // Subscribe to Embla's external events
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      if (!emblaApi) return () => {};
 
-  const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, []);
+      emblaApi.on("reInit", callback).on("select", callback);
+      return () => {
+        emblaApi.off("reInit", callback).off("select", callback);
+      };
+    },
+    [emblaApi],
+  );
 
-  useEffect(() => {
-    if (!emblaApi) return;
+  // Snapshot 1: Selected Index (primitive number, safe to return directly)
+  const selectedIndex = useSyncExternalStore(
+    subscribe,
+    () => emblaApi?.selectedScrollSnap() ?? 0,
+    () => 0,
+  );
 
-    onInit(emblaApi);
-    onSelect(emblaApi);
-    emblaApi.on("reInit", onInit).on("reInit", onSelect).on("select", onSelect);
-  }, [emblaApi, onInit, onSelect]);
+  // Snapshot 2: Scroll Snaps (array must be cached by reference so React doesn't infinitely loop)
+  const scrollSnaps = useSyncExternalStore(
+    subscribe,
+    () => {
+      if (!emblaApi) {
+        return [];
+      }
+
+      const nextSnaps = emblaApi.scrollSnapList();
+      const prevSnaps = snapsCacheRef.current;
+
+      // Return the cached array reference if the values haven't changed
+      if (
+        prevSnaps.length === nextSnaps.length &&
+        prevSnaps.every((val, i) => val === nextSnaps[i])
+      ) {
+        return prevSnaps;
+      }
+
+      snapsCacheRef.current = nextSnaps;
+      return nextSnaps;
+    },
+    () => [],
+  );
 
   return {
     selectedIndex,

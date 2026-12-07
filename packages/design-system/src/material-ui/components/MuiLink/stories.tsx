@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import Link from "@mui/material/Link";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   component: Link,

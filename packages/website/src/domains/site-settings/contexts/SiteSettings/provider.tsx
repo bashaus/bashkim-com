@@ -20,8 +20,6 @@ export default function SiteSettingsProvider({
   );
 
   return (
-    <SiteSettingsContext.Provider value={providerValue}>
-      {children}
-    </SiteSettingsContext.Provider>
+    <SiteSettingsContext value={providerValue}>{children}</SiteSettingsContext>
   );
 }

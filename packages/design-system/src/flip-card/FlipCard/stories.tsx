@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import Box from "@mui/material/Box";
-import type { Meta, StoryObj } from "@storybook/nextjs";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import ScrollLockContainer from "../../scroll-lock/ScrollLockContainer";
 import FlipCardFaceBack from "../FlipCardFaceBack";

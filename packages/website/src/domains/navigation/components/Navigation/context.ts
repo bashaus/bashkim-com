@@ -1,4 +1,4 @@
-import { createContext, Dispatch, useContext } from "react";
+import { createContext, Dispatch, use } from "react";
 
 import { NavigationActionType } from "./actions";
 import { NavigationState, navigationStateInitial } from "./state";
@@ -15,6 +15,6 @@ const NavigationContext = createContext<NavigationContextType>({
   },
 });
 
-export const useNavigation = () => useContext(NavigationContext);
+export const useNavigation = () => use(NavigationContext);
 
 export default NavigationContext;

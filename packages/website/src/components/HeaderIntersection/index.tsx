@@ -30,26 +30,16 @@ export default function HeaderIntersection({
   );
 
   useEffect(() => {
-    if (typeof IntersectionObserver === typeof undefined) {
-      return (): void => {
-        /* IntersectionObserver not supported */
-      };
-    }
-
-    const interactionObserver = new IntersectionObserver(
+    const intersectionObserver = new IntersectionObserver(
       processIntersectionEntries,
     );
 
-    const { current } = ref;
-
-    if (current) {
-      interactionObserver.observe(current);
+    if (ref.current) {
+      intersectionObserver.observe(ref.current);
     }
 
-    return (): void => {
-      if (current) {
-        interactionObserver.unobserve(current);
-      }
+    return () => {
+      intersectionObserver.disconnect();
     };
   }, [processIntersectionEntries]);
 

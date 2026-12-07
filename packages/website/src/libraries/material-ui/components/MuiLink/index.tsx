@@ -2,20 +2,19 @@ import { LinkProps } from "@mui/material/Link";
 import { createTheme } from "@mui/material/styles";
 import type { ComponentProps } from "react";
 
-import type { Link as NextIntlLink } from "@/i18n/navigation";
-import MuiNextLink from "@/libraries/material-ui/link";
+import { Link } from "@/i18n/navigation";
 
 const LinkTheme = createTheme({
   components: {
     MuiLink: {
       defaultProps: {
-        component: MuiNextLink,
+        component: Link,
       } as LinkProps,
     },
   },
 });
 
-type NextIntlLinkProps = ComponentProps<typeof NextIntlLink>;
+type NextIntlLinkProps = ComponentProps<typeof Link>;
 
 declare module "@mui/material/Link" {
   interface LinkOwnProps {

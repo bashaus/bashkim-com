@@ -8,8 +8,8 @@ const storybookLinkResolver: LinkResolverFunction = () => {
 
 export default function PrismicLinkResolverDecorator(Story: ComponentType) {
   return (
-    <LinkResolverContext.Provider value={storybookLinkResolver}>
+    <LinkResolverContext value={storybookLinkResolver}>
       <Story />
-    </LinkResolverContext.Provider>
+    </LinkResolverContext>
   );
 }
