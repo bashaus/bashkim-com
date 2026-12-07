@@ -93,7 +93,7 @@ export default function FooterNavigation() {
         <S.FooterColumn>
           <S.FooterHeader>{t("languageTitle")}</S.FooterHeader>
 
-          {localeDetails.map((localeDetail) => (
+          {Object.values(localeDetails).map((localeDetail) => (
             <Link
               variant="footer-link"
               href="/"

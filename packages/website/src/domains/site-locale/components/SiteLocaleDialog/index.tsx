@@ -39,13 +39,13 @@ export default function SiteLocaleDialog({
 
       <DialogContent>
         <MenuList>
-          {localeDetails.map((localeDetail) => (
+          {Object.values(localeDetails).map((availalbleLocaleDetail) => (
             <SiteLocaleButton
-              englishName={localeDetail.englishName}
-              localeName={localeDetail.localeName}
-              locale={localeDetail.locale}
-              selected={locale === localeDetail.locale}
-              key={localeDetail.locale}
+              englishName={availalbleLocaleDetail.englishName}
+              localeName={availalbleLocaleDetail.localeName}
+              locale={availalbleLocaleDetail.locale}
+              selected={locale === availalbleLocaleDetail.locale}
+              key={availalbleLocaleDetail.locale}
             />
           ))}
         </MenuList>
