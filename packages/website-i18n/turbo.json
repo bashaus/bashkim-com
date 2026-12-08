@@ -1,0 +1,11 @@
+{
+  "$schema": "https://v2-11-14.turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "compile": {
+      "inputs": ["$TURBO_DEFAULT$", "messages/en/*"],
+      "passThroughEnv": ["CROWDIN_API_TOKEN"],
+      "outputs": ["messages/**", "!messages/en/**"]
+    }
+  }
+}

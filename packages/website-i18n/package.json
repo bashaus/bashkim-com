@@ -1,0 +1,25 @@
+{
+  "name": "@bashkim-com/website-i18n",
+  "version": "0.0.0",
+  "exports": {
+    "./en": {
+      "types": "./types.d.ts",
+      "default": "./messages/en/messages.yaml"
+    },
+    "./ca": {
+      "types": "./types.d.ts",
+      "default": "./messages/ca/messages.yaml"
+    },
+    "./es": {
+      "types": "./types.d.ts",
+      "default": "./messages/es/messages.yaml"
+    }
+  },
+  "scripts": {
+    "compile": "dotenv run -- crowdin pull"
+  },
+  "devDependencies": {
+    "@crowdin/cli": "^5.6.1",
+    "dotenv": "^18.0.9"
+  }
+}

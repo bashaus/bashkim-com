@@ -3,12 +3,12 @@
   "extends": ["//"],
   "tasks": {
     "codegen": {
-      "env": ["PRISMICIO_ACCESS_TOKEN"]
+      "passThroughEnv": ["PRISMICIO_ACCESS_TOKEN"]
     },
 
     "compile": {
       "dependsOn": ["codegen"],
-      "env": ["PRISMICIO_ACCESS_TOKEN"]
+      "passThroughEnv": ["PRISMICIO_ACCESS_TOKEN"]
     },
 
     "lint": {

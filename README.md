@@ -46,6 +46,14 @@ To maintain a clean and maintainable codebase, **SonarQube Cloud** is integrated
 
 [![SonarCloud][img:sonarcloud]][url:sonarcloud]
 
+### Localization
+
+The application supports **English**, **Spanish**, and **Catalan**, managed through **Crowdin**. By integrating localization directly into the development workflow, translations stay synchronized with code updates without blocking feature releases.
+
+If you spot a translation issue or would like to help refine the site in your language, community contributions are welcome directly through the **Crowdin** project portal, where suggested updates are reviewed and synced back to the repository.
+
+[![crowdin][img:crowdin]][url:crowdin]
+
 ## Development
 
 After cloning this repository, you can begin developing by running the following:
@@ -77,3 +85,5 @@ npm run dev
 [url:vercel]: https://vercel.com/bashaus-projects
 [url:prismic]: https://bashkim-com.prismic.io/
 [img:prismic]: https://img.shields.io/badge/Prismic-5163BA?logo=prismic&logoColor=white
+[url:crowdin]: https://crowdin.com/project/bashkim-com-website
+[img:crowdin]: https://badges.crowdin.net/bashkim-com-website/localized.svg

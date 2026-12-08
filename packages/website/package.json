@@ -14,6 +14,7 @@
     "@bashkim-com/prismic-dal": "*",
     "@bashkim-com/socials": "*",
     "@bashkim-com/tsconfig": "*",
+    "@bashkim-com/website-i18n": "*",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",

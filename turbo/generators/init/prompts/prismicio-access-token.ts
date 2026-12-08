@@ -7,7 +7,7 @@ const prismicioAccessTokenSchema = z.string().min(1);
 
 export async function prismicioAccessTokenPrompt() {
   const value = await password({
-    message: "What is the Prismic.io Access Token?",
+    message: "What is the prismic.io access token?",
     validate: zodValidator(prismicioAccessTokenSchema),
   });
 
