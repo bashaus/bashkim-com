@@ -29,6 +29,7 @@
     "@bashkim-com/eslint": "*",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/client-preset": "^7.0.1",
+    "@graphql-codegen/fragment-matcher": "^8.0.0",
     "@parcel/watcher": "^2.6.0",
     "@prismicio/client": "^7.23.0",
     "@types/lodash.isplainobject": "^4.0.9",

@@ -1,15 +1,23 @@
 import LifespanFormatter from "@bashkim-com/design-system/LifespanFormatter";
-import type { CaseStudyPageModelFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaseStudyInfoDeliverableModelFragmentDoc,
+  CaseStudyInfoMarketModelFragmentDoc,
+  CaseStudyInfoTargetAudienceModelFragmentDoc,
+  CaseStudyPageModel,
+  FragmentType,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 
 import * as S from "./styles";
 
 export type CaseStudyDetailsProps = Readonly<{
-  caseStudy: CaseStudyPageModelFragment;
+  caseStudy: FragmentType<typeof CaseStudyPageModel>;
 }>;
 
 export default function CaseStudyDetails({ caseStudy }: CaseStudyDetailsProps) {
+  const caseStudyData = getFragmentData(CaseStudyPageModel, caseStudy);
   const {
     info_brief: brief,
     info_strategy: strategy,
@@ -24,7 +32,7 @@ export default function CaseStudyDetails({ caseStudy }: CaseStudyDetailsProps) {
     info_target_audiences: targetAudiences,
     info_launch_date: launchDate,
     info_decommission_date: decommissionDate,
-  } = caseStudy;
+  } = caseStudyData;
 
   return (
     <Container>
@@ -59,11 +67,17 @@ export default function CaseStudyDetails({ caseStudy }: CaseStudyDetailsProps) {
             <S.DetailTitle>Deliverables</S.DetailTitle>
 
             <ul>
-              {deliverables.map((deliverable) => (
-                <li key={deliverable.info_deliverable_name}>
-                  {deliverable.info_deliverable_name}
-                </li>
-              ))}
+              {deliverables.map((deliverableRef) => {
+                const deliverable = getFragmentData(
+                  CaseStudyInfoDeliverableModelFragmentDoc,
+                  deliverableRef,
+                );
+                return (
+                  <li key={deliverable.info_deliverable_name}>
+                    {deliverable.info_deliverable_name}
+                  </li>
+                );
+              })}
             </ul>
           </S.Detail>
         )}
@@ -109,9 +123,13 @@ export default function CaseStudyDetails({ caseStudy }: CaseStudyDetailsProps) {
             <S.DetailTitle>Markets</S.DetailTitle>
 
             <ul>
-              {markets.map((market) => (
-                <li key={market.info_market}>{market.info_market}</li>
-              ))}
+              {markets.map((marketRef) => {
+                const market = getFragmentData(
+                  CaseStudyInfoMarketModelFragmentDoc,
+                  marketRef,
+                );
+                return <li key={market.info_market}>{market.info_market}</li>;
+              })}
             </ul>
           </S.Detail>
         )}
@@ -121,11 +139,17 @@ export default function CaseStudyDetails({ caseStudy }: CaseStudyDetailsProps) {
             <S.DetailTitle>Audience</S.DetailTitle>
 
             <ol>
-              {targetAudiences.map((audience) => (
-                <li key={audience.info_target_audience_name}>
-                  {audience.info_target_audience_name}
-                </li>
-              ))}
+              {targetAudiences.map((audienceRef) => {
+                const audience = getFragmentData(
+                  CaseStudyInfoTargetAudienceModelFragmentDoc,
+                  audienceRef,
+                );
+                return (
+                  <li key={audience.info_target_audience_name}>
+                    {audience.info_target_audience_name}
+                  </li>
+                );
+              })}
             </ol>
           </S.Detail>
         )}

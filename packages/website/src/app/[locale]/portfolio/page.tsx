@@ -1,3 +1,4 @@
+import { getFragmentData, PortfolioPageModel } from "@bashkim-com/prismic-dal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,12 +16,13 @@ export const generateStaticParams = async () => {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromPath().catch(() => notFound());
   const getPortfolioPageResult = await getPortfolioPage();
-  const portfolioPage =
+  const portfolioPageRef =
     getPortfolioPageResult.data?.portfolioPage.edges?.[0]?.node;
 
-  if (!portfolioPage) {
+  if (!portfolioPageRef) {
     throw new Error("Edge not found");
   }
+  const portfolioPage = getFragmentData(PortfolioPageModel, portfolioPageRef);
 
   return {
     title: portfolioPage.meta_title,

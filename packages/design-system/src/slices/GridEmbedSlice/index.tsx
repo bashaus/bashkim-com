@@ -1,4 +1,8 @@
-import { GridEmbedSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  getFragmentData,
+  GridEmbedSliceTypeFieldFragmentDoc,
+  GridEmbedSliceTypeFragment,
+} from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 
@@ -7,7 +11,9 @@ export type GridEmbedSliceProps = Readonly<{
 }>;
 
 export default function GridEmbedSlice({ slice }: GridEmbedSliceProps) {
-  const { fields } = slice;
+  const fields = slice.fields?.map((field) =>
+    getFragmentData(GridEmbedSliceTypeFieldFragmentDoc, field),
+  );
   if (!fields) {
     return null;
   }

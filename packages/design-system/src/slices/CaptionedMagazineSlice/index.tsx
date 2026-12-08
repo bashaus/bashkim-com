@@ -1,5 +1,10 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { CaptionedMagazineSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaptionedMagazineSliceTypeFieldFragmentDoc,
+  CaptionedMagazineSliceTypeFragment,
+  CaptionedMagazineSliceTypePrimaryFragmentDoc,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import GridViewIcon from "@mui/icons-material/GridView";
 import ImportContactsIcon from "@mui/icons-material/ImportContacts";
 import Stack from "@mui/material/Stack";
@@ -26,7 +31,15 @@ export enum Display {
 export default function CaptionedMagazineSlice({
   slice,
 }: CaptionedMagazineSliceProps) {
-  const { primary, fields } = slice;
+  const fields = slice.fields?.map((field) =>
+    getFragmentData(CaptionedMagazineSliceTypeFieldFragmentDoc, field),
+  );
+  const primary = slice.primary
+    ? getFragmentData(
+        CaptionedMagazineSliceTypePrimaryFragmentDoc,
+        slice.primary,
+      )
+    : null;
 
   const [display, setDisplay] = useState<Display>(Display.FlipBook);
 

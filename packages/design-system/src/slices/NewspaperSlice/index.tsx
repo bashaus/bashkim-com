@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { NewspaperSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  getFragmentData,
+  NewspaperSliceTypeFieldFragmentDoc,
+  NewspaperSliceTypeFragment,
+} from "@bashkim-com/prismic-dal";
 
 import NewspaperPartial from "../../partials/NewspaperPartial";
 
@@ -8,7 +12,13 @@ export type NewspaperSliceProps = Readonly<{
 }>;
 
 export default function NewspaperSlice({ slice }: NewspaperSliceProps) {
-  const { fields } = slice;
+  if (!slice.fields) {
+    return null;
+  }
+  const fields = slice.fields.map((field) =>
+    getFragmentData(NewspaperSliceTypeFieldFragmentDoc, field),
+  );
+
   if (!fields) {
     return null;
   }

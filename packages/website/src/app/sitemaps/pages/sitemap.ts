@@ -1,4 +1,10 @@
-import { GetSitemapPages } from "@bashkim-com/prismic-dal";
+import {
+  getFragmentData,
+  GetSitemapPages,
+  MetaModelFragmentDoc,
+  SitemapHomePageModel,
+  SitemapPortfolioPageModel,
+} from "@bashkim-com/prismic-dal";
 import { MetadataRoute } from "next";
 
 import { locales } from "@/i18n/locale";
@@ -13,11 +19,13 @@ export default async function PagesSitemap(): Promise<MetadataRoute.Sitemap> {
     query: GetSitemapPages,
   });
 
-  const homePage = getSitemapPagesResult.data?.homePage.edges?.[0]?.node;
-  if (homePage) {
+  const homePageRef = getSitemapPagesResult.data?.homePage.edges?.[0]?.node;
+  if (homePageRef) {
+    const homePage = getFragmentData(SitemapHomePageModel, homePageRef);
+    const meta = getFragmentData(MetaModelFragmentDoc, homePage._meta);
     urlset.push(
       await sitemapFileSchema.parseAsync({
-        lastModified: homePage._meta.lastPublicationDate,
+        lastModified: meta.lastPublicationDate,
         changeFrequency: homePage.sitemap_changefreq,
         priority: homePage.sitemap_priority,
         paths: Object.fromEntries(
@@ -27,13 +35,18 @@ export default async function PagesSitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  const portfolioPage =
+  const portfolioPageRef =
     getSitemapPagesResult.data?.portfolioPage.edges?.[0]?.node;
 
-  if (portfolioPage) {
+  if (portfolioPageRef) {
+    const portfolioPage = getFragmentData(
+      SitemapPortfolioPageModel,
+      portfolioPageRef,
+    );
+    const meta = getFragmentData(MetaModelFragmentDoc, portfolioPage._meta);
     urlset.push(
       await sitemapFileSchema.parseAsync({
-        lastModified: portfolioPage._meta.lastPublicationDate,
+        lastModified: meta.lastPublicationDate,
         changeFrequency: portfolioPage.sitemap_changefreq,
         priority: portfolioPage.sitemap_priority,
         paths: Object.fromEntries(

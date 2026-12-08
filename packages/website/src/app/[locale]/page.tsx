@@ -1,3 +1,4 @@
+import { getFragmentData, HomePageModel } from "@bashkim-com/prismic-dal";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -16,10 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromPath().catch(() => notFound());
 
   const result = await getHomePage();
-  const homePage = result.data?.homePage.edges?.[0]?.node;
-  if (!homePage) {
+  const homePageRef = result.data?.homePage.edges?.[0]?.node;
+  if (!homePageRef) {
     throw new Error("Edge not found");
   }
+  const homePage = getFragmentData(HomePageModel, homePageRef);
 
   return {
     title: homePage.meta_title,

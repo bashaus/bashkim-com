@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { ExhibitionSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  ExhibitionSliceTypeFragment,
+  ExhibitionSliceTypePrimaryFragmentDoc,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 
 import LifespanFormatter from "../../formatters/LifespanFormatter";
 
@@ -8,11 +12,14 @@ export type ExhibitionSliceProps = Readonly<{
 }>;
 
 export default function ExhibitionSlice({ slice }: ExhibitionSliceProps) {
-  const { primary } = slice;
-  if (!primary) {
+  if (!slice.primary) {
     return null;
   }
 
+  const primary = getFragmentData(
+    ExhibitionSliceTypePrimaryFragmentDoc,
+    slice.primary,
+  );
   const {
     exhibition_slice_type_name: name,
     // exhibition_slice_type_link: link,

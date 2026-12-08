@@ -1,9 +1,12 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   CaptionedMagazineSliceTypeFieldFragment,
+  CaptionedMagazineSliceTypeFieldFragmentDoc,
   CaptionedMagazineSliceTypeFragment,
   CaptionedMagazineSliceTypePrimaryFragment,
+  CaptionedMagazineSliceTypePrimaryFragmentDoc,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
 import { prismicImageFactory } from "../../prismic/image/factory";
@@ -37,8 +40,17 @@ export const captionedMagazineSliceFactory =
       __typename: "Case_studyBodyCaptionedmagazineslicetype",
       type: "CaptionedMagazineSliceType",
       primary:
-        associations.primary ?? captionedMagazineSlicePrimaryFactory.build(),
+        associations.primary ??
+        makeFragmentData(
+          captionedMagazineSlicePrimaryFactory.build(),
+          CaptionedMagazineSliceTypePrimaryFragmentDoc,
+        ),
       fields:
-        associations.fields ?? captionedMagazineSliceFieldFactory.buildList(4),
+        associations.fields ??
+        captionedMagazineSliceFieldFactory
+          .buildList(4)
+          .map((data) =>
+            makeFragmentData(data, CaptionedMagazineSliceTypeFieldFragmentDoc),
+          ),
     };
   });

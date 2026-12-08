@@ -1,8 +1,10 @@
 import { Factory } from "fishery";
 
 import { prismicImageFactory } from "../../factories";
+import { makeFragmentData } from "../../fragment-data";
 import {
   CarouselImagesSliceTypeFieldFragment,
+  CarouselImagesSliceTypeFieldFragmentDoc,
   CarouselImagesSliceTypeFragment,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
@@ -34,6 +36,11 @@ export const carouselImagesSliceFactory =
       __typename: "Case_studyBodyCarouselimagesslicetype",
       type: "CarouselImagesSliceType",
       fields:
-        associations.fields ?? carouselImagesSliceFieldFactory.buildList(3),
+        associations.fields ??
+        carouselImagesSliceFieldFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, CarouselImagesSliceTypeFieldFragmentDoc),
+          ),
     };
   });

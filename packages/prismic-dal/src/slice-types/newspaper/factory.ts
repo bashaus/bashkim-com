@@ -1,7 +1,9 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   NewspaperSliceTypeFieldFragment,
+  NewspaperSliceTypeFieldFragmentDoc,
   NewspaperSliceTypeFragment,
 } from "../../gql/graphql";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
@@ -19,7 +21,13 @@ export const newspaperSliceFactory = Factory.define<NewspaperSliceTypeFragment>(
     return {
       __typename: "Case_studyBodyNewspaperslicetype",
       type: "NewspaperSliceType",
-      fields: associations.fields ?? newspaperSliceFieldFactory.buildList(10),
+      fields:
+        associations.fields ??
+        newspaperSliceFieldFactory
+          .buildList(10)
+          .map((data) =>
+            makeFragmentData(data, NewspaperSliceTypeFieldFragmentDoc),
+          ),
     };
   },
 );

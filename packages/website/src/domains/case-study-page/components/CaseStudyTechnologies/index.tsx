@@ -1,17 +1,24 @@
-import type { CaseStudyPageModelFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaseStudyInfoTechnologyModelFragmentDoc,
+  CaseStudyPageModel,
+  FragmentType,
+  getFragmentData,
+  TechnologyModelFragmentDoc,
+} from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 
 import * as S from "./styles";
 
 export type CaseStudyTechnologiesProps = Readonly<{
-  caseStudy: CaseStudyPageModelFragment;
+  caseStudy: FragmentType<typeof CaseStudyPageModel>;
 }>;
 
 export default function CaseStudyTechnologies({
   caseStudy,
 }: CaseStudyTechnologiesProps) {
-  if (!caseStudy.info_technologies) {
+  const caseStudyData = getFragmentData(CaseStudyPageModel, caseStudy);
+  if (!caseStudyData.info_technologies) {
     return null;
   }
 
@@ -22,12 +29,19 @@ export default function CaseStudyTechnologies({
       </Typography>
 
       <S.Technologies>
-        {caseStudy.info_technologies.map((info_technology) => {
+        {caseStudyData.info_technologies.map((infoTechnologyRef) => {
+          const info_technology = getFragmentData(
+            CaseStudyInfoTechnologyModelFragmentDoc,
+            infoTechnologyRef,
+          );
           if (!info_technology.info_technology) {
             return null;
           }
 
-          const technology = info_technology.info_technology;
+          const technology = getFragmentData(
+            TechnologyModelFragmentDoc,
+            info_technology.info_technology,
+          );
           const name = technology.technology_name;
           const icon = technology.technology_icon;
 

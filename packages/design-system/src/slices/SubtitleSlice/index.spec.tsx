@@ -1,4 +1,8 @@
 import {
+  makeFragmentData,
+  SubtitleSliceTypePrimaryFragmentDoc,
+} from "@bashkim-com/prismic-dal";
+import {
   prismicHeading3Factory,
   prismicParagraphFactory,
   subtitleSliceFactory,
@@ -16,15 +20,18 @@ describe("<SubtitleSlice />", () => {
 
     const slice = subtitleSliceFactory.build(undefined, {
       associations: {
-        primary: subtitleSlicePrimaryFactory.build({
-          subtitle_slice_type_heading: [
-            prismicHeading3Factory.build({ text: headingText }),
-          ],
+        primary: makeFragmentData(
+          subtitleSlicePrimaryFactory.build({
+            subtitle_slice_type_heading: [
+              prismicHeading3Factory.build({ text: headingText }),
+            ],
 
-          subtitle_slice_type_description: [
-            prismicParagraphFactory.build({ text: descriptionText }),
-          ],
-        }),
+            subtitle_slice_type_description: [
+              prismicParagraphFactory.build({ text: descriptionText }),
+            ],
+          }),
+          SubtitleSliceTypePrimaryFragmentDoc,
+        ),
       },
     });
 

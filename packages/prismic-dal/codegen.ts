@@ -31,19 +31,18 @@ const config: CodegenConfig = {
     },
   ],
 
-  documents: ["src/**/*.ts"],
+  documents: ["src/**/*.{ts,tsx}", "!src/gql/**/*"],
   ignoreNoDocuments: true,
 
   generates: {
     "./src/gql/": {
       preset: "client",
-      presetConfig: {
-        documentMode: "documentNode",
-        fragmentMasking: false,
-      },
       config: {
         defaultScalarType: "any",
       },
+    },
+    "./src/gql/possibleTypes.ts": {
+      plugins: ["fragment-matcher"],
     },
   },
 };

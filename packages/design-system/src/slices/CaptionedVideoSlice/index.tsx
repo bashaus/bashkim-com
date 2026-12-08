@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { CaptionedVideoSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaptionedVideoSliceTypeFragment,
+  CaptionedVideoSliceTypePrimaryFragmentDoc,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import Card from "@mui/material/Card";
 import { MediaProvider } from "media-chrome/react/media-store";
 
@@ -13,11 +17,14 @@ export type CaptionedVideoSliceProps = Readonly<{
 export default function CaptionedVideoSlice({
   slice,
 }: CaptionedVideoSliceProps) {
-  const { primary } = slice;
-  if (!primary) {
+  if (!slice.primary) {
     return null;
   }
 
+  const primary = getFragmentData(
+    CaptionedVideoSliceTypePrimaryFragmentDoc,
+    slice.primary,
+  );
   const {
     captioned_video_slice_type_caption: caption,
     captioned_video_slice_type_video: video,

@@ -1,68 +1,112 @@
-import { SliceModelFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaptionedImageSliceType,
+  CaptionedMagazineSliceType,
+  CaptionedScreenshotsSliceType,
+  CaptionedVideoSliceType,
+  CarouselImagesSliceType,
+  CarouselPhonesSliceType,
+  FragmentType,
+  FullTextSliceType,
+  getFragmentData,
+  GridEmbedSliceType,
+  GridVideoSliceType,
+  NewspaperSliceType,
+  SliceModel,
+  SubtitleSliceType,
+} from "@bashkim-com/prismic-dal";
 import dynamic from "next/dynamic";
 import { ComponentType } from "react";
 
-const SliceTypeComponentMap: Record<
-  NonNullable<SliceModelFragment["type"]>,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ComponentType<any>
-> = {
-  CaptionedImageSliceType: dynamic(
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const SliceTypeComponentMap: Record<string, ComponentType<any>> = {
+  Case_studyBodyCaptionedimageslicetype: dynamic(
     () => import("@bashkim-com/design-system/CaptionedImageSlice"),
   ),
 
-  CaptionedMagazineSliceType: dynamic(
+  Case_studyBodyCaptionedmagazineslicetype: dynamic(
     () => import("@bashkim-com/design-system/CaptionedMagazineSlice"),
   ),
 
-  CaptionedScreenshotsSliceType: dynamic(
+  Case_studyBodyCaptionedscreenshotsslicetype: dynamic(
     () => import("@bashkim-com/design-system/CaptionedScreenshotsSlice"),
   ),
 
-  CaptionedVideoSliceType: dynamic(
+  Case_studyBodyCaptionedvideoslicetype: dynamic(
     () => import("@bashkim-com/design-system/CaptionedVideoSlice"),
   ),
 
-  CarouselImagesSliceType: dynamic(
+  Case_studyBodyCarouselimagesslicetype: dynamic(
     () => import("@bashkim-com/design-system/CarouselImagesSlice"),
   ),
 
-  CarouselPhonesSliceType: dynamic(
+  Case_studyBodyCarouselphonesslicetype: dynamic(
     () => import("@bashkim-com/design-system/CarouselPhonesSlice"),
   ),
 
-  FullTextSliceType: dynamic(
+  Case_studyBodyFulltextslicetype: dynamic(
     () => import("@bashkim-com/design-system/FullTextSlice"),
   ),
 
-  GridEmbedSliceType: dynamic(
+  Case_studyBodyGridembedslicetype: dynamic(
     () => import("@bashkim-com/design-system/GridEmbedSlice"),
   ),
 
-  GridVideoSliceType: dynamic(
+  Case_studyBodyGridvideoslicetype: dynamic(
     () => import("@bashkim-com/design-system/GridVideoSlice"),
   ),
 
-  NewspaperSliceType: dynamic(
+  Case_studyBodyNewspaperslicetype: dynamic(
     () => import("@bashkim-com/design-system/NewspaperSlice"),
   ),
 
-  SubtitleSliceType: dynamic(
+  Case_studyBodySubtitleslicetype: dynamic(
     () => import("@bashkim-com/design-system/SubtitleSlice"),
   ),
 };
 
 export type SliceProps = Readonly<{
-  slice: SliceModelFragment;
+  slice: FragmentType<typeof SliceModel>;
 }>;
+
+function getSliceData(slice: FragmentType<typeof SliceModel>) {
+  const sliceData = getFragmentData(SliceModel, slice);
+
+  switch (sliceData.__typename) {
+    case "Case_studyBodyCaptionedimageslicetype":
+      return getFragmentData(CaptionedImageSliceType, sliceData);
+    case "Case_studyBodyCaptionedmagazineslicetype":
+      return getFragmentData(CaptionedMagazineSliceType, sliceData);
+    case "Case_studyBodyCaptionedscreenshotsslicetype":
+      return getFragmentData(CaptionedScreenshotsSliceType, sliceData);
+    case "Case_studyBodyCaptionedvideoslicetype":
+      return getFragmentData(CaptionedVideoSliceType, sliceData);
+    case "Case_studyBodyCarouselimagesslicetype":
+      return getFragmentData(CarouselImagesSliceType, sliceData);
+    case "Case_studyBodyCarouselphonesslicetype":
+      return getFragmentData(CarouselPhonesSliceType, sliceData);
+    case "Case_studyBodyFulltextslicetype":
+      return getFragmentData(FullTextSliceType, sliceData);
+    case "Case_studyBodyGridembedslicetype":
+      return getFragmentData(GridEmbedSliceType, sliceData);
+    case "Case_studyBodyGridvideoslicetype":
+      return getFragmentData(GridVideoSliceType, sliceData);
+    case "Case_studyBodyNewspaperslicetype":
+      return getFragmentData(NewspaperSliceType, sliceData);
+    case "Case_studyBodySubtitleslicetype":
+      return getFragmentData(SubtitleSliceType, sliceData);
+    default:
+      return null;
+  }
+}
 
 export default function Slice(props: SliceProps) {
   const { slice } = props;
+  const sliceData = getSliceData(slice);
 
-  if (!slice.type) {
+  if (!sliceData?.type) {
     return null;
   }
 
-  const SliceTypeComponent = SliceTypeComponentMap[slice.type];
-  return <SliceTypeComponent {...props} />;
+  const SliceTypeComponent = SliceTypeComponentMap[sliceData.__typename];
+  return <SliceTypeComponent slice={sliceData} />;
 }

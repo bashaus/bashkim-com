@@ -1,9 +1,13 @@
 import AccoladeSlice from "@bashkim-com/design-system/AccoladeSlice";
 import SubtitlePartial from "@bashkim-com/design-system/SubtitlePartial";
-import type { AccoladeSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  AccoladeSliceType,
+  FragmentType,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 
 export type CaseStudyAccoladesProps = Readonly<{
-  slices: Array<AccoladeSliceTypeFragment>;
+  slices: Array<FragmentType<typeof AccoladeSliceType>>;
 }>;
 
 export default function CaseStudyAccolades({
@@ -17,9 +21,10 @@ export default function CaseStudyAccolades({
     <>
       <SubtitlePartial title="Accolades" />
       <div>
-        {slices.map((slice) => (
-          <AccoladeSlice slice={slice} key={JSON.stringify(slice)} />
-        ))}
+        {slices.map((sliceRef) => {
+          const slice = getFragmentData(AccoladeSliceType, sliceRef);
+          return <AccoladeSlice slice={slice} key={JSON.stringify(slice)} />;
+        })}
       </div>
     </>
   );

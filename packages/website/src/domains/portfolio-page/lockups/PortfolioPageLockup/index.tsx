@@ -2,7 +2,13 @@
 
 import Group from "@bashkim-com/design-system/Group";
 import PageHeaderPartial from "@bashkim-com/design-system/PageHeaderPartial";
-import { PortfolioPageModelFragment } from "@bashkim-com/prismic-dal";
+import {
+  FragmentType,
+  getFragmentData,
+  PortfolioCategorySliceType,
+  PortfolioCategorySliceTypePrimary,
+  PortfolioPageModel,
+} from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
@@ -16,18 +22,19 @@ import PortfolioCategory from "@/domains/portfolio-page/components/PortfolioCate
 import PortfolioFeaturedCaseStudies from "@/domains/portfolio-page/components/PortfolioFeaturedCaseStudies";
 
 type PortfolioPageProps = Readonly<{
-  portfolioPage: PortfolioPageModelFragment;
+  portfolioPage: FragmentType<typeof PortfolioPageModel>;
 }>;
 
 export default function PortfolioPageLockup({
   portfolioPage,
 }: PortfolioPageProps) {
+  const portfolioPageData = getFragmentData(PortfolioPageModel, portfolioPage);
   const {
     meta_title: metaTitle,
     meta_description: metaDescription,
     featured,
     portfolio_categories: portfolioCategories,
-  } = portfolioPage;
+  } = portfolioPageData;
 
   return (
     <Page>
@@ -54,16 +61,25 @@ export default function PortfolioPageLockup({
         </Group>
       )}
 
-      {portfolioCategories?.map((portfolioCategory) => (
-        <Fragment key={portfolioCategory.primary?.portfolio_category_slug}>
-          <Divider />
-          <Group
-            id={portfolioCategory.primary?.portfolio_category_slug ?? undefined}
-          >
-            <PortfolioCategory portfolioCategory={portfolioCategory} />
-          </Group>
-        </Fragment>
-      ))}
+      {portfolioCategories?.map((portfolioCategory) => {
+        const category = getFragmentData(
+          PortfolioCategorySliceType,
+          portfolioCategory,
+        );
+        const categorySlug = getFragmentData(
+          PortfolioCategorySliceTypePrimary,
+          category.primary,
+        )?.portfolio_category_slug;
+
+        return (
+          <Fragment key={categorySlug}>
+            <Divider />
+            <Group id={categorySlug ?? undefined}>
+              <PortfolioCategory portfolioCategory={portfolioCategory} />
+            </Group>
+          </Fragment>
+        );
+      })}
     </Page>
   );
 }

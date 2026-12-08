@@ -1,6 +1,7 @@
 import { HttpResponse } from "msw/http";
 
-import { GetHomePageQuery } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import { GetHomePageQuery, HomePageModelFragmentDoc } from "../../gql/graphql";
 import { prismicLink } from "../../mock/link";
 import { homePageModelFactory } from "../../models/home-page/factory";
 
@@ -12,7 +13,10 @@ export const getHomePageHandler = prismicLink.query<GetHomePageQuery>(
         homePage: {
           edges: [
             {
-              node: homePageModelFactory.build(),
+              node: makeFragmentData(
+                homePageModelFactory.build(),
+                HomePageModelFragmentDoc,
+              ),
             },
           ],
         },

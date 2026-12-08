@@ -1,7 +1,9 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   GridVideoSliceTypeFieldFragment,
+  GridVideoSliceTypeFieldFragmentDoc,
   GridVideoSliceTypeFragment,
 } from "../../gql/graphql";
 import { prismicEmbedYouTubeFactory } from "../../prismic/embed-video/factory";
@@ -38,7 +40,13 @@ export const gridVideoSliceFactory = Factory.define<GridVideoSliceTypeFragment>(
     return {
       __typename: "Case_studyBodyGridvideoslicetype",
       type: "GridVideoSliceType",
-      fields: associations.fields ?? gridVideoSliceFieldFactory.buildList(4),
+      fields:
+        associations.fields ??
+        gridVideoSliceFieldFactory
+          .buildList(4)
+          .map((data) =>
+            makeFragmentData(data, GridVideoSliceTypeFieldFragmentDoc),
+          ),
     };
   },
 );

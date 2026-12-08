@@ -2,10 +2,14 @@ import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
 import { prismicLinkableFactory } from "../../factories";
+import { makeFragmentData } from "../../fragment-data";
 import {
   AccoladeSliceTypeFieldFragment,
+  AccoladeSliceTypeFieldFragmentDoc,
   AccoladeSliceTypeFragment,
   AccoladeSliceTypePrimaryFragment,
+  AccoladeSliceTypePrimaryFragmentDoc,
+  PrismicLinkableFragmentDoc,
 } from "../../gql/graphql";
 import { prismicDateFactory } from "../../prismic/date/factory";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
@@ -22,7 +26,10 @@ export const accoladeSliceFieldFactory =
     return {
       __typename: "Case_studyAccoladesAccoladeslicetypeFields",
       accolade_slice_type_award_place,
-      accolade_slice_type_award_link: prismicLinkableFactory.build(),
+      accolade_slice_type_award_link: makeFragmentData(
+        prismicLinkableFactory.build(),
+        PrismicLinkableFragmentDoc,
+      ),
       accolade_slice_type_award_category: [
         prismicParagraphFactory.build({
           text: `Award - ${accolade_slice_type_award_place}`,
@@ -48,13 +55,21 @@ export const accoladeSliceFactory = Factory.define<AccoladeSliceTypeFragment>(
     return {
       __typename: "Case_studyAccoladesAccoladeslicetype",
       type: "AccoladeSliceType",
-      primary: associations.primary ?? accoladeSlicePrimaryFactory.build(),
+      primary:
+        associations.primary ??
+        makeFragmentData(
+          accoladeSlicePrimaryFactory.build(),
+          AccoladeSliceTypePrimaryFragmentDoc,
+        ),
       fields:
         associations.fields ??
         places.map((place) =>
-          accoladeSliceFieldFactory.build({
-            accolade_slice_type_award_place: place,
-          }),
+          makeFragmentData(
+            accoladeSliceFieldFactory.build({
+              accolade_slice_type_award_place: place,
+            }),
+            AccoladeSliceTypeFieldFragmentDoc,
+          ),
         ),
     };
   },

@@ -1,4 +1,8 @@
 import {
+  CaptionedImageSliceTypePrimaryFragmentDoc,
+  makeFragmentData,
+} from "@bashkim-com/prismic-dal";
+import {
   captionedImageSliceFactory,
   prismicHeading3Factory,
   prismicImageFactory,
@@ -14,12 +18,17 @@ describe("<CaptionedImageSlice />", () => {
 
     const slice = captionedImageSliceFactory.build(undefined, {
       associations: {
-        primary: {
-          captioned_image_slice_type_image: prismicImageFactory.build(),
-          captioned_image_slice_type_caption: [
-            prismicHeading3Factory.build({ text }),
-          ],
-        },
+        primary: makeFragmentData(
+          {
+            __typename: "Case_studyBodyCaptionedimageslicetypePrimary",
+            captioned_image_slice_type_image: prismicImageFactory.build(),
+            captioned_image_slice_type_caption: [
+              prismicHeading3Factory.build({ text }),
+            ],
+            captioned_image_slice_type_image_blurhash: null,
+          },
+          CaptionedImageSliceTypePrimaryFragmentDoc,
+        ),
       },
     });
 

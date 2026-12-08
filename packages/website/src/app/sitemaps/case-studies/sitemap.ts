@@ -1,4 +1,9 @@
-import { GetSitemapCaseStudies } from "@bashkim-com/prismic-dal";
+import {
+  getFragmentData,
+  GetSitemapCaseStudies,
+  MetaModelFragmentDoc,
+  SitemapCaseStudyModel,
+} from "@bashkim-com/prismic-dal";
 import { MetadataRoute } from "next";
 
 import { locales } from "@/i18n/locale";
@@ -15,10 +20,12 @@ export default async function CaseStudiesSitemapProps(): Promise<MetadataRoute.S
 
   const edges = getSitemapCaseStudiesResult.data?.caseStudies.edges ?? [];
   for (const edge of edges) {
-    const caseStudy = edge?.node;
-    if (!caseStudy) {
+    const caseStudyRef = edge?.node;
+    if (!caseStudyRef) {
       continue;
     }
+    const caseStudy = getFragmentData(SitemapCaseStudyModel, caseStudyRef);
+    const meta = getFragmentData(MetaModelFragmentDoc, caseStudy._meta);
 
     urlset.push(
       await sitemapFileSchema.parseAsync({
@@ -29,7 +36,7 @@ export default async function CaseStudiesSitemapProps(): Promise<MetadataRoute.S
               href: {
                 pathname: "/portfolio/[caseStudySlug]",
                 params: {
-                  caseStudySlug: caseStudy._meta.uid ?? "",
+                  caseStudySlug: meta.uid ?? "",
                 },
               },
               locale,
@@ -37,7 +44,7 @@ export default async function CaseStudiesSitemapProps(): Promise<MetadataRoute.S
           ]),
         ),
 
-        lastModified: caseStudy._meta.lastPublicationDate,
+        lastModified: meta.lastPublicationDate,
         changeFrequency: caseStudy.sitemap_changefreq,
         priority: caseStudy.sitemap_priority,
       }),

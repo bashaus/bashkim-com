@@ -2,11 +2,10 @@
 
 import Group from "@bashkim-com/design-system/Group";
 import {
-  AccoladeSliceTypeFragment,
-  CaseStudyBodyModelFragment,
-  CaseStudyPageModelFragment,
-  CollaboratorSliceTypeFragment,
-  ExhibitionSliceTypeFragment,
+  CaseStudyBodyModel,
+  CaseStudyPageModel,
+  FragmentType,
+  getFragmentData,
 } from "@bashkim-com/prismic-dal";
 
 import Header from "@/components/Header";
@@ -19,19 +18,21 @@ import CaseStudyExhibitions from "@/domains/case-study-page/components/CaseStudy
 import CaseStudyHeader from "@/domains/case-study-page/components/CaseStudyHeader";
 
 export type CaseStudyPageProps = Readonly<{
-  caseStudyPage: CaseStudyPageModelFragment;
-  caseStudyBody: CaseStudyBodyModelFragment;
+  caseStudyPage: FragmentType<typeof CaseStudyPageModel>;
+  caseStudyBody: FragmentType<typeof CaseStudyBodyModel>;
 }>;
 
 export default function CaseStudyPageLockup({
   caseStudyPage,
   caseStudyBody,
 }: CaseStudyPageProps) {
+  const caseStudyPageData = getFragmentData(CaseStudyPageModel, caseStudyPage);
+  const { body } = getFragmentData(CaseStudyBodyModel, caseStudyBody);
   const {
     accolades: accoladeSlices,
     collaborators: collaboratorSlices,
     exhibitions: exhibitionSlices,
-  } = caseStudyPage;
+  } = caseStudyPageData;
 
   return (
     <Page>
@@ -40,34 +41,28 @@ export default function CaseStudyPageLockup({
         <CaseStudyHeader caseStudy={caseStudyPage} />
 
         <Group>
-          {caseStudyBody.body?.map((slice) => (
+          {body?.map((slice) => (
             <Slice slice={slice} key={JSON.stringify(slice)} />
           ))}
         </Group>
 
         {(exhibitionSlices ?? []).length > 0 && (
           <Group design="alternate">
-            <CaseStudyExhibitions
-              slices={exhibitionSlices as Array<ExhibitionSliceTypeFragment>}
-            />
+            <CaseStudyExhibitions slices={exhibitionSlices ?? []} />
           </Group>
         )}
 
         {(accoladeSlices ?? []).length > 0 && (
           <Group design="alternate">
-            <CaseStudyAccolades
-              slices={accoladeSlices as Array<AccoladeSliceTypeFragment>}
-            />
+            <CaseStudyAccolades slices={accoladeSlices ?? []} />
           </Group>
         )}
 
         {(collaboratorSlices ?? []).length > 0 && (
           <Group design="alternate">
             <CaseStudyCollaborators
-              myRole={caseStudyPage.info_role ?? undefined}
-              slices={
-                collaboratorSlices as Array<CollaboratorSliceTypeFragment>
-              }
+              myRole={caseStudyPageData.info_role ?? undefined}
+              slices={collaboratorSlices ?? []}
             />
           </Group>
         )}

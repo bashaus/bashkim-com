@@ -2,9 +2,12 @@ import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
 import { prismicLinkableFactory } from "../../factories";
+import { makeFragmentData } from "../../fragment-data";
 import {
   ExhibitionSliceTypeFragment,
   ExhibitionSliceTypePrimaryFragment,
+  ExhibitionSliceTypePrimaryFragmentDoc,
+  PrismicLinkableFragmentDoc,
 } from "../../gql/graphql";
 import { prismicDateTimeFactory } from "../../prismic/date-time/factory";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
@@ -15,7 +18,10 @@ export const exhibitionSlicePrimaryFactory =
     return {
       __typename: "Case_studyExhibitionsExhibitionslicetypePrimary",
       exhibition_slice_type_name: [prismicHeading3Factory.build()],
-      exhibition_slice_type_link: prismicLinkableFactory.build(),
+      exhibition_slice_type_link: makeFragmentData(
+        prismicLinkableFactory.build(),
+        PrismicLinkableFragmentDoc,
+      ),
       exhibition_slice_type_opening_date: prismicDateTimeFactory.build(
         undefined,
         { transient: { days: 5 } },
@@ -37,6 +43,11 @@ export const exhibitionSliceFactory =
     return {
       __typename: "Case_studyExhibitionsExhibitionslicetype",
       type: "ExhibitionSliceType",
-      primary: associations.primary ?? exhibitionSlicePrimaryFactory.build(),
+      primary:
+        associations.primary ??
+        makeFragmentData(
+          exhibitionSlicePrimaryFactory.build(),
+          ExhibitionSliceTypePrimaryFragmentDoc,
+        ),
     };
   });

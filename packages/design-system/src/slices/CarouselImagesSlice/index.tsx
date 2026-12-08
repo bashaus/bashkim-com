@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { CarouselImagesSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CarouselImagesSliceTypeFieldFragmentDoc,
+  CarouselImagesSliceTypeFragment,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import Image from "next/image";
 
 import Carousel from "../../carousel/Carousel";
@@ -13,7 +17,9 @@ export type CarouselImagesSliceProps = Readonly<{
 export default function CarouselImagesSlice({
   slice,
 }: CarouselImagesSliceProps) {
-  const { fields } = slice;
+  const fields = slice.fields?.map((field) =>
+    getFragmentData(CarouselImagesSliceTypeFieldFragmentDoc, field),
+  );
   if (!fields) {
     return null;
   }

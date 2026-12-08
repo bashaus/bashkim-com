@@ -5,7 +5,6 @@ export const MetaModel = graphql(`
     __typename
     id
     lang
-    # alternateLanguages
     uid
     tags
     type

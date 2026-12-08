@@ -1,8 +1,10 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   FullTextSliceTypeFragment,
   FullTextSliceTypePrimaryFragment,
+  FullTextSliceTypePrimaryFragmentDoc,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
@@ -23,7 +25,12 @@ export const fullTextSliceFactory = Factory.define<FullTextSliceTypeFragment>(
     return {
       __typename: "Case_studyBodyFulltextslicetype",
       type: "FullTextSliceType",
-      primary: associations.primary ?? fullTextSlicePrimaryFactory.build(),
+      primary:
+        associations.primary ??
+        makeFragmentData(
+          fullTextSlicePrimaryFactory.build(),
+          FullTextSliceTypePrimaryFragmentDoc,
+        ),
     };
   },
 );

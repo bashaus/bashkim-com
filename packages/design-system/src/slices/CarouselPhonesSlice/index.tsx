@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { CarouselPhonesSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CarouselPhonesSliceTypeFieldFragmentDoc,
+  CarouselPhonesSliceTypeFragment,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Image from "next/image";
@@ -27,7 +31,9 @@ export type CarouselPhonesSliceProps = Readonly<{
 export default function CarouselPhonesSlice({
   slice,
 }: CarouselPhonesSliceProps) {
-  const { fields } = slice;
+  const fields = slice.fields?.map((field) =>
+    getFragmentData(CarouselPhonesSliceTypeFieldFragmentDoc, field),
+  );
 
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("md"));

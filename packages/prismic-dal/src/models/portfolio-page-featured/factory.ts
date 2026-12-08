@@ -1,7 +1,11 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
-import { PortfolioPageFeaturedModelFragment } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import {
+  MetaModelFragmentDoc,
+  PortfolioPageFeaturedModelFragment,
+} from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
 import {
   prismicImageIconFactory,
@@ -19,10 +23,13 @@ export const portfolioPageFeaturedModelFactory =
 
       featured_case_study: {
         __typename: "Case_study",
-        _meta: prismicMetaFactory.build({
-          type: "case_study",
-          uid: `case-study-${sequence}`,
-        }),
+        _meta: makeFragmentData(
+          prismicMetaFactory.build({
+            type: "case_study",
+            uid: `case-study-${sequence}`,
+          }),
+          MetaModelFragmentDoc,
+        ),
         meta_title: faker.lorem.words(3),
         meta_description: faker.lorem.sentences(2),
         image_icon: prismicImageIconFactory.build(),

@@ -1,6 +1,10 @@
 import CollaboratorSlice from "@bashkim-com/design-system/CollaboratorSlice";
 import SubtitlePartial from "@bashkim-com/design-system/SubtitlePartial";
-import type { CollaboratorSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CollaboratorSliceType,
+  FragmentType,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
@@ -8,7 +12,7 @@ import ListItemText from "@mui/material/ListItemText";
 
 export type CaseStudyCollaboratorsProps = Readonly<{
   myRole?: string;
-  slices: Array<CollaboratorSliceTypeFragment>;
+  slices: Array<FragmentType<typeof CollaboratorSliceType>>;
 }>;
 
 export default function CaseStudyCollaborators({
@@ -31,14 +35,17 @@ export default function CaseStudyCollaborators({
             />
           </Grid>
 
-          {slices.map((slice) => (
-            <Grid
-              size={{ xs: 12, sm: 6, md: 4, lg: 3, xl: 3 }}
-              key={JSON.stringify(slice)}
-            >
-              <CollaboratorSlice slice={slice} />
-            </Grid>
-          ))}
+          {slices.map((sliceRef) => {
+            const slice = getFragmentData(CollaboratorSliceType, sliceRef);
+            return (
+              <Grid
+                size={{ xs: 12, sm: 6, md: 4, lg: 3, xl: 3 }}
+                key={JSON.stringify(slice)}
+              >
+                <CollaboratorSlice slice={slice} />
+              </Grid>
+            );
+          })}
         </Grid>
       </Container>
     </>

@@ -1,4 +1,8 @@
 import {
+  makeFragmentData,
+  NewspaperSliceTypeFieldFragmentDoc,
+} from "@bashkim-com/prismic-dal";
+import {
   newspaperSliceFactory,
   newspaperSliceFieldFactory,
   prismicHeading3Factory,
@@ -16,17 +20,23 @@ describe("<NewspaperSlice />", () => {
 
     const slice = newspaperSliceFactory.build({
       fields: [
-        newspaperSliceFieldFactory.build({
-          newspaper_slice_type_group: [
-            prismicHeading3Factory.build({ text: textOne }),
-          ],
-        }),
+        makeFragmentData(
+          newspaperSliceFieldFactory.build({
+            newspaper_slice_type_group: [
+              prismicHeading3Factory.build({ text: textOne }),
+            ],
+          }),
+          NewspaperSliceTypeFieldFragmentDoc,
+        ),
 
-        newspaperSliceFieldFactory.build({
-          newspaper_slice_type_group: [
-            prismicParagraphFactory.build({ text: textTwo }),
-          ],
-        }),
+        makeFragmentData(
+          newspaperSliceFieldFactory.build({
+            newspaper_slice_type_group: [
+              prismicParagraphFactory.build({ text: textTwo }),
+            ],
+          }),
+          NewspaperSliceTypeFieldFragmentDoc,
+        ),
       ],
     });
 

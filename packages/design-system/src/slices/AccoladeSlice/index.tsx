@@ -1,8 +1,12 @@
 import { useLinkResolver } from "@bashkim-com/design-system/LinkResolver";
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
 import {
+  AccoladeSliceTypeFieldFragmentDoc,
   AccoladeSliceTypeFragment,
+  AccoladeSliceTypePrimaryFragmentDoc,
+  getFragmentData,
   linkableToPrismicLink,
+  PrismicLinkableFragmentDoc,
 } from "@bashkim-com/prismic-dal";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -29,11 +33,15 @@ const AwardPlaceName: Record<string, string> = {
 export default function AccoladeSlice({ slice }: AccoladeSliceProps) {
   const linkResolver = useLinkResolver();
 
-  const { primary, fields } = slice;
-  if (!primary) {
+  const { primary: primaryFragment, fields: fieldFragments } = slice;
+  if (!primaryFragment) {
     return null;
   }
 
+  const primary = getFragmentData(
+    AccoladeSliceTypePrimaryFragmentDoc,
+    primaryFragment,
+  );
   const {
     accolade_slice_type_issuer: issuer,
     accolade_slice_type_description: description,
@@ -58,7 +66,11 @@ export default function AccoladeSlice({ slice }: AccoladeSliceProps) {
           size={{ xs: 12, sm: 12, md: 9, lg: 9, xl: 9 }}
           spacing={2}
         >
-          {fields?.map((field) => {
+          {fieldFragments?.map((fieldFragment) => {
+            const field = getFragmentData(
+              AccoladeSliceTypeFieldFragmentDoc,
+              fieldFragment,
+            );
             const {
               accolade_slice_type_award_place: awardPlace,
               accolade_slice_type_award_link: awardLink,
@@ -66,8 +78,12 @@ export default function AccoladeSlice({ slice }: AccoladeSliceProps) {
             } = field;
 
             const awardHref =
-              asLink(linkableToPrismicLink(awardLink), { linkResolver }) ??
-              undefined;
+              asLink(
+                linkableToPrismicLink(
+                  getFragmentData(PrismicLinkableFragmentDoc, awardLink),
+                ),
+                { linkResolver },
+              ) ?? undefined;
 
             return (
               <Grid

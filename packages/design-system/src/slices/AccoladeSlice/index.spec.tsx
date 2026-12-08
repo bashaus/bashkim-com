@@ -1,4 +1,9 @@
 import {
+  AccoladeSliceTypeFieldFragmentDoc,
+  AccoladeSliceTypePrimaryFragmentDoc,
+  makeFragmentData,
+} from "@bashkim-com/prismic-dal";
+import {
   accoladeSliceFactory,
   accoladeSliceFieldFactory,
   accoladeSlicePrimaryFactory,
@@ -17,14 +22,22 @@ describe("<AccoladeSlice />", () => {
 
     const slice = accoladeSliceFactory.build(undefined, {
       associations: {
-        primary: accoladeSlicePrimaryFactory.build({
-          accolade_slice_type_issuer: [prismicHeading3Factory.build({ text })],
-        }),
+        primary: makeFragmentData(
+          accoladeSlicePrimaryFactory.build({
+            accolade_slice_type_issuer: [
+              prismicHeading3Factory.build({ text }),
+            ],
+          }),
+          AccoladeSliceTypePrimaryFragmentDoc,
+        ),
 
         fields: [
-          accoladeSliceFieldFactory.build({
-            accolade_slice_type_award_place: "gold",
-          }),
+          makeFragmentData(
+            accoladeSliceFieldFactory.build({
+              accolade_slice_type_award_place: "gold",
+            }),
+            AccoladeSliceTypeFieldFragmentDoc,
+          ),
         ],
       },
     });

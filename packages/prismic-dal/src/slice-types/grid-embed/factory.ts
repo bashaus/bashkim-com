@@ -1,7 +1,9 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../gql";
 import {
   GridEmbedSliceTypeFieldFragment,
+  GridEmbedSliceTypeFieldFragmentDoc,
   GridEmbedSliceTypeFragment,
 } from "../../gql/graphql";
 import { prismicEmbedTwitterFactory } from "../../prismic/embed-rich/factory";
@@ -19,7 +21,13 @@ export const gridEmbedSliceFactory = Factory.define<GridEmbedSliceTypeFragment>(
     return {
       __typename: "Case_studyBodyGridembedslicetype",
       type: "GridEmbedSliceType",
-      fields: associations.fields ?? gridEmbedSliceFieldFactory.buildList(3),
+      fields:
+        associations.fields ??
+        gridEmbedSliceFieldFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, GridEmbedSliceTypeFieldFragmentDoc),
+          ),
     };
   },
 );

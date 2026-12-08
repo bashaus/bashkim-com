@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { GridVideoSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  getFragmentData,
+  GridVideoSliceTypeFieldFragmentDoc,
+  GridVideoSliceTypeFragment,
+} from "@bashkim-com/prismic-dal";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardMedia from "@mui/material/CardMedia";
@@ -15,7 +19,9 @@ export type GridVideoSliceProps = Readonly<{
 }>;
 
 export default function GridVideoSlice({ slice }: GridVideoSliceProps) {
-  const { fields } = slice;
+  const fields = slice.fields?.map((field) =>
+    getFragmentData(GridVideoSliceTypeFieldFragmentDoc, field),
+  );
   if (!fields) {
     return null;
   }

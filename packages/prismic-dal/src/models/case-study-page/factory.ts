@@ -1,7 +1,19 @@
 import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
-import { CaseStudyPageModelFragment } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import {
+  AccoladeSliceTypeFragmentDoc,
+  CaseStudyInfoDeliverableModelFragmentDoc,
+  CaseStudyInfoMarketModelFragmentDoc,
+  CaseStudyInfoOutcomeModelFragmentDoc,
+  CaseStudyInfoTargetAudienceModelFragmentDoc,
+  CaseStudyInfoTechnologyModelFragmentDoc,
+  CaseStudyPageModelFragment,
+  CollaboratorSliceTypeFragmentDoc,
+  ExhibitionSliceTypeFragmentDoc,
+  MetaModelFragmentDoc,
+} from "../../gql/graphql";
 import { prismicDateTimeFactory } from "../../prismic/date-time/factory";
 import {
   prismicImageHeaderDesktopFactory,
@@ -22,10 +34,13 @@ export const caseStudyPageModelFactory =
   Factory.define<CaseStudyPageModelFragment>(({ associations, sequence }) => {
     return {
       __typename: "Case_study",
-      _meta: prismicMetaFactory.build({
-        type: "Case_study",
-        uid: `case-study-${sequence}`,
-      }),
+      _meta: makeFragmentData(
+        prismicMetaFactory.build({
+          type: "Case_study",
+          uid: `case-study-${sequence}`,
+        }),
+        MetaModelFragmentDoc,
+      ),
 
       meta_title: faker.lorem.words(3),
       meta_description: faker.lorem.sentence(),
@@ -47,30 +62,64 @@ export const caseStudyPageModelFactory =
 
       info_deliverables:
         associations.info_deliverables ??
-        caseStudyInfoDeliverableModelFactory.buildList(3),
+        caseStudyInfoDeliverableModelFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, CaseStudyInfoDeliverableModelFragmentDoc),
+          ),
 
       info_outcomes:
         associations.info_outcomes ??
-        caseStudyInfoOutcomeModelFactory.buildList(3),
+        caseStudyInfoOutcomeModelFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, CaseStudyInfoOutcomeModelFragmentDoc),
+          ),
 
       info_markets:
         associations.info_markets ??
-        caseStudyInfoMarketModelFactory.buildList(3),
+        caseStudyInfoMarketModelFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, CaseStudyInfoMarketModelFragmentDoc),
+          ),
 
       info_target_audiences:
         associations.info_target_audiences ??
-        caseStudyInfoTargetAudienceModelFactory.buildList(3),
+        caseStudyInfoTargetAudienceModelFactory
+          .buildList(3)
+          .map((data) =>
+            makeFragmentData(data, CaseStudyInfoTargetAudienceModelFragmentDoc),
+          ),
 
       info_technologies:
         associations.info_technologies ??
-        caseStudyInfoTechnologyModelFactory.buildList(4),
+        caseStudyInfoTechnologyModelFactory
+          .buildList(4)
+          .map((data) =>
+            makeFragmentData(data, CaseStudyInfoTechnologyModelFragmentDoc),
+          ),
 
-      accolades: associations.accolades ?? accoladeSliceFactory.buildList(1),
+      accolades:
+        associations.accolades ??
+        accoladeSliceFactory
+          .buildList(1)
+          .map((data) => makeFragmentData(data, AccoladeSliceTypeFragmentDoc)),
 
       collaborators:
-        associations.collaborators ?? collaboratorSliceFactory.buildList(7),
+        associations.collaborators ??
+        collaboratorSliceFactory
+          .buildList(7)
+          .map((data) =>
+            makeFragmentData(data, CollaboratorSliceTypeFragmentDoc),
+          ),
 
       exhibitions:
-        associations.exhibitions ?? exhibitionSliceFactory.buildList(4),
+        associations.exhibitions ??
+        exhibitionSliceFactory
+          .buildList(4)
+          .map((data) =>
+            makeFragmentData(data, ExhibitionSliceTypeFragmentDoc),
+          ),
     };
   });

@@ -2,6 +2,8 @@ import { useCallback, useRef, useSyncExternalStore } from "react";
 
 import { useCarousel } from "../CarouselProvider/context";
 
+const EMPTY_SCROLL_SNAPS: Array<number> = [];
+
 type UseCarouselPaginationType = {
   selectedIndex: number;
   scrollSnaps: Array<number>;
@@ -44,7 +46,7 @@ export const useCarouselPagination = (): UseCarouselPaginationType => {
     subscribe,
     () => {
       if (!emblaApi) {
-        return [];
+        return EMPTY_SCROLL_SNAPS;
       }
 
       const nextSnaps = emblaApi.scrollSnapList();
@@ -61,7 +63,7 @@ export const useCarouselPagination = (): UseCarouselPaginationType => {
       snapsCacheRef.current = nextSnaps;
       return nextSnaps;
     },
-    () => [],
+    () => EMPTY_SCROLL_SNAPS,
   );
 
   return {

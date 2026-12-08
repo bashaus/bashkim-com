@@ -1,6 +1,10 @@
 import { Factory } from "fishery";
 
-import { SitemapHomePageModelFragment } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import {
+  MetaModelFragmentDoc,
+  SitemapHomePageModelFragment,
+} from "../../gql/graphql";
 import { prismicMetaFactory } from "../../prismic/meta/factory";
 
 export const sitemapHomePageModelFactory =
@@ -9,9 +13,12 @@ export const sitemapHomePageModelFactory =
       __typename: "Home_page",
       sitemap_changefreq: "monthly",
       sitemap_priority: "0.5",
-      _meta: prismicMetaFactory.build({
-        type: "home_page",
-        uid: "home-page",
-      }),
+      _meta: makeFragmentData(
+        prismicMetaFactory.build({
+          type: "home_page",
+          uid: "home-page",
+        }),
+        MetaModelFragmentDoc,
+      ),
     };
   });

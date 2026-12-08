@@ -1,6 +1,10 @@
 import { HttpResponse } from "msw/http";
 
-import { GetPortfolioPageQuery } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import {
+  GetPortfolioPageQuery,
+  PortfolioPageModelFragmentDoc,
+} from "../../gql/graphql";
 import { prismicLink } from "../../mock/link";
 import { portfolioPageModelFactory } from "../../models/portfolio-page/factory";
 
@@ -12,7 +16,10 @@ export const getPortfolioPageHandler = prismicLink.query<GetPortfolioPageQuery>(
         portfolioPage: {
           edges: [
             {
-              node: portfolioPageModelFactory.build(),
+              node: makeFragmentData(
+                portfolioPageModelFactory.build(),
+                PortfolioPageModelFragmentDoc,
+              ),
             },
           ],
         },

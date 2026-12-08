@@ -1,5 +1,9 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import { CaptionedImageSliceTypeFragment } from "@bashkim-com/prismic-dal";
+import {
+  CaptionedImageSliceTypeFragment,
+  CaptionedImageSliceTypePrimaryFragmentDoc,
+  getFragmentData,
+} from "@bashkim-com/prismic-dal";
 
 import CaptionedPartial from "../../partials/CaptionedPartial";
 
@@ -10,10 +14,14 @@ export type CaptionedImageSliceProps = Readonly<{
 export default function CaptionedImageSlice({
   slice,
 }: CaptionedImageSliceProps) {
-  const { primary } = slice;
-  if (!primary) {
+  if (!slice.primary) {
     return null;
   }
+
+  const primary = getFragmentData(
+    CaptionedImageSliceTypePrimaryFragmentDoc,
+    slice.primary,
+  );
 
   const {
     captioned_image_slice_type_caption: caption,

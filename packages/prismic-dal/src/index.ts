@@ -1,5 +1,11 @@
-export * from "./gql";
-export type * from "./gql/graphql";
+export {
+  type FragmentType,
+  useFragment as getFragmentData,
+  graphql,
+  makeFragmentData,
+} from "./gql";
+export * from "./gql/graphql";
+export { default as introspectionResult } from "./gql/possibleTypes";
 
 /* models */
 

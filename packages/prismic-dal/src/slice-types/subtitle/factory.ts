@@ -1,8 +1,10 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   SubtitleSliceTypeFragment,
   SubtitleSliceTypePrimaryFragment,
+  SubtitleSliceTypePrimaryFragmentDoc,
 } from "../../gql/graphql";
 import { prismicHeading2Factory } from "../../prismic/heading/factory";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
@@ -21,7 +23,12 @@ export const subtitleSliceFactory = Factory.define<SubtitleSliceTypeFragment>(
     return {
       __typename: "Case_studyBodySubtitleslicetype",
       type: "SubtitleSliceType",
-      primary: associations.primary ?? subtitleSlicePrimaryFactory.build(),
+      primary:
+        associations.primary ??
+        makeFragmentData(
+          subtitleSlicePrimaryFactory.build(),
+          SubtitleSliceTypePrimaryFragmentDoc,
+        ),
     };
   },
 );

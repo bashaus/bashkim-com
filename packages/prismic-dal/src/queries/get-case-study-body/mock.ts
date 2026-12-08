@@ -1,6 +1,10 @@
 import { HttpResponse } from "msw/http";
 
-import { GetCaseStudyBodyQuery } from "../../gql/graphql";
+import { makeFragmentData } from "../../fragment-data";
+import {
+  CaseStudyBodyModelFragmentDoc,
+  GetCaseStudyBodyQuery,
+} from "../../gql/graphql";
 import { prismicLink } from "../../mock/link";
 import { caseStudyBodyModelFactory } from "../../models/case-study-body/factory";
 
@@ -12,7 +16,10 @@ export const getCaseStudyBodyHandler = prismicLink.query<GetCaseStudyBodyQuery>(
         caseStudyBody: {
           edges: [
             {
-              node: caseStudyBodyModelFactory.build(),
+              node: makeFragmentData(
+                caseStudyBodyModelFactory.build(),
+                CaseStudyBodyModelFragmentDoc,
+              ),
             },
           ],
         },

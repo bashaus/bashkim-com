@@ -4,6 +4,7 @@ import {
   HttpLink,
   InMemoryCache,
 } from "@apollo/client";
+import { introspectionResult } from "@bashkim-com/prismic-dal";
 import * as prismic from "@prismicio/client";
 import { enableAutoPreviews } from "@prismicio/next";
 import { z } from "zod";
@@ -28,7 +29,9 @@ export const prismicClient = prismic.createClient(repositoryName, {
 enableAutoPreviews({ client: prismicClient });
 
 export const apolloClient = new ApolloClient({
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache({
+    possibleTypes: introspectionResult.possibleTypes,
+  }),
   link: ApolloLink.from([
     new HttpLink({
       uri,

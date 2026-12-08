@@ -1,5 +1,10 @@
 import RichTextFormatter from "@bashkim-com/design-system/RichTextFormatter";
-import type { PortfolioPageFeaturedModelFragment } from "@bashkim-com/prismic-dal";
+import {
+  FragmentType,
+  getFragmentData,
+  MetaModelFragmentDoc,
+  PortfolioPageFeaturedModel,
+} from "@bashkim-com/prismic-dal";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
@@ -16,7 +21,7 @@ import { Link } from "@/i18n/navigation";
 import * as S from "./styles";
 
 export type PortfolioFeaturedCaseStudiesProps = Readonly<{
-  featured: Array<PortfolioPageFeaturedModelFragment>;
+  featured: Array<FragmentType<typeof PortfolioPageFeaturedModel>>;
 }>;
 
 export default function PortfolioFeaturedCaseStudies({
@@ -25,7 +30,12 @@ export default function PortfolioFeaturedCaseStudies({
   return (
     <Container>
       <Grid container spacing={2}>
-        {featured.map((feature) => {
+        {featured.map((featureRef) => {
+          const feature = getFragmentData(
+            PortfolioPageFeaturedModel,
+            featureRef,
+          );
+
           const {
             featured_title: title,
             featured_description: description,
@@ -36,11 +46,10 @@ export default function PortfolioFeaturedCaseStudies({
             return null;
           }
 
+          const meta = getFragmentData(MetaModelFragmentDoc, caseStudy._meta);
+
           return (
-            <Grid
-              size={{ xs: 12, sm: 6, md: 6, lg: 3, xl: 3 }}
-              key={caseStudy._meta.id}
-            >
+            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 3, xl: 3 }} key={meta.id}>
               <Stack
                 sx={{
                   display: "flex",
@@ -54,7 +63,7 @@ export default function PortfolioFeaturedCaseStudies({
                   href={{
                     pathname: "/portfolio/[caseStudySlug]",
                     params: {
-                      caseStudySlug: caseStudy._meta.uid ?? "",
+                      caseStudySlug: meta.uid ?? "",
                     },
                   }}
                 >

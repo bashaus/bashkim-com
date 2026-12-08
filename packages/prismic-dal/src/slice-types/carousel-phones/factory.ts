@@ -2,8 +2,10 @@ import { faker } from "@faker-js/faker";
 import { Factory } from "fishery";
 
 import { prismicImageFactory } from "../../factories";
+import { makeFragmentData } from "../../fragment-data";
 import {
   CarouselPhonesSliceTypeFieldFragment,
+  CarouselPhonesSliceTypeFieldFragmentDoc,
   CarouselPhonesSliceTypeFragment,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
@@ -41,6 +43,11 @@ export const carouselPhonesSliceFactory =
       __typename: "Case_studyBodyCarouselphonesslicetype",
       type: "CarouselPhonesSliceType",
       fields:
-        associations.fields ?? carouselPhonesSliceFieldFactory.buildList(4),
+        associations.fields ??
+        carouselPhonesSliceFieldFactory
+          .buildList(4)
+          .map((data) =>
+            makeFragmentData(data, CarouselPhonesSliceTypeFieldFragmentDoc),
+          ),
     };
   });

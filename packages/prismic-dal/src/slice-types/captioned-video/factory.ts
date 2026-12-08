@@ -1,8 +1,10 @@
 import { Factory } from "fishery";
 
+import { makeFragmentData } from "../../fragment-data";
 import {
   CaptionedVideoSliceTypeFragment,
   CaptionedVideoSliceTypePrimaryFragment,
+  CaptionedVideoSliceTypePrimaryFragmentDoc,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
@@ -41,6 +43,10 @@ export const captionedVideoSliceFactory =
       __typename: "Case_studyBodyCaptionedvideoslicetype",
       type: "CaptionedVideoSliceType",
       primary:
-        associations.primary ?? captionedVideoSlicePrimaryFactory.build(),
+        associations.primary ??
+        makeFragmentData(
+          captionedVideoSlicePrimaryFactory.build(),
+          CaptionedVideoSliceTypePrimaryFragmentDoc,
+        ),
     };
   });

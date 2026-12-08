@@ -1,10 +1,13 @@
 import { Factory } from "fishery";
 
 import { prismicImageFactory } from "../../factories";
+import { makeFragmentData } from "../../fragment-data";
 import {
   CaptionedScreenshotsSliceTypeFieldFragment,
+  CaptionedScreenshotsSliceTypeFieldFragmentDoc,
   CaptionedScreenshotsSliceTypeFragment,
   CaptionedScreenshotsSliceTypePrimaryFragment,
+  CaptionedScreenshotsSliceTypePrimaryFragmentDoc,
 } from "../../gql/graphql";
 import { prismicHeading3Factory } from "../../prismic/heading/factory";
 import { prismicParagraphFactory } from "../../prismic/paragraph/factory";
@@ -43,16 +46,23 @@ export const captionedScreenshotsSliceFactory =
       __typename: "Case_studyBodyCaptionedscreenshotsslicetype",
       type: "CaptionedScreenshotsSliceType",
       primary:
-        associations.primary ?? captionedScreenshotsSlicePrimaryFactory.build(),
+        associations.primary ??
+        makeFragmentData(
+          captionedScreenshotsSlicePrimaryFactory.build(),
+          CaptionedScreenshotsSliceTypePrimaryFragmentDoc,
+        ),
       fields:
         associations.fields ??
         Object.entries(breakpoints).map(([alt, dimensions]) =>
-          captionedScreenshotsSliceFieldFactory.build(undefined, {
-            associations: {
-              captioned_screenshots_slice_type_images:
-                prismicImageFactory.build({ alt, dimensions }),
-            },
-          }),
+          makeFragmentData(
+            captionedScreenshotsSliceFieldFactory.build(undefined, {
+              associations: {
+                captioned_screenshots_slice_type_images:
+                  prismicImageFactory.build({ alt, dimensions }),
+              },
+            }),
+            CaptionedScreenshotsSliceTypeFieldFragmentDoc,
+          ),
         ),
     };
   });

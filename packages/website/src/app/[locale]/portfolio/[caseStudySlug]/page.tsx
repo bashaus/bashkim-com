@@ -1,3 +1,8 @@
+import {
+  CaseStudyPageModel,
+  getFragmentData,
+  MetaModelFragmentDoc,
+} from "@bashkim-com/prismic-dal";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -27,11 +32,18 @@ export const generateStaticParams = async () => {
 
   for (const locale of locales) {
     for (const caseStudy of edges) {
-      const uid = caseStudy?.node._meta.uid;
+      const caseStudyNode = caseStudy?.node;
+      if (!caseStudyNode) {
+        continue;
+      }
+      const uid = getFragmentData(
+        MetaModelFragmentDoc,
+        caseStudyNode._meta,
+      ).uid;
       if (uid) {
         params.push({
           locale,
-          caseStudySlug: caseStudy?.node._meta.uid ?? "",
+          caseStudySlug: uid,
         });
       }
     }
@@ -47,12 +59,13 @@ export async function generateMetadata({
   const { caseStudySlug } = await params;
 
   const getCaseStudyPageResult = await getCaseStudyPage(caseStudySlug);
-  const caseStudyPage =
+  const caseStudyPageRef =
     getCaseStudyPageResult.data?.caseStudyPage.edges?.[0]?.node;
 
-  if (!caseStudyPage) {
+  if (!caseStudyPageRef) {
     notFound();
   }
+  const caseStudyPage = getFragmentData(CaseStudyPageModel, caseStudyPageRef);
 
   return {
     title: caseStudyPage.meta_title,
@@ -86,20 +99,20 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
-  const caseStudyPage =
+  const caseStudyPageRef =
     caseStudyPageResult.data?.caseStudyPage.edges?.[0]?.node;
 
-  const caseStudyBody =
+  const caseStudyBodyRef =
     caseStudyBodyResult.data?.caseStudyBody.edges?.[0]?.node;
 
-  if (!caseStudyPage || !caseStudyBody) {
+  if (!caseStudyPageRef || !caseStudyBodyRef) {
     notFound();
   }
 
   return (
     <CaseStudyPageLockup
-      caseStudyPage={caseStudyPage}
-      caseStudyBody={caseStudyBody}
+      caseStudyPage={caseStudyPageRef}
+      caseStudyBody={caseStudyBodyRef}
     />
   );
 }
