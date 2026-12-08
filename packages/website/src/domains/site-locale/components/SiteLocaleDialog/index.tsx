@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 import { useLocale, useTranslations } from "next-intl";
 import { ComponentPropsWithoutRef } from "react";
 
-import { localeDetails } from "@/i18n/locale";
+import { localeDetails, locales } from "@/i18n/locale";
 
 import SiteLocaleButton from "../SiteLocaleButton";
 
@@ -39,15 +39,18 @@ export default function SiteLocaleDialog({
 
       <DialogContent>
         <MenuList>
-          {Object.values(localeDetails).map((availalbleLocaleDetail) => (
-            <SiteLocaleButton
-              englishName={availalbleLocaleDetail.englishName}
-              localeName={availalbleLocaleDetail.localeName}
-              locale={availalbleLocaleDetail.locale}
-              selected={locale === availalbleLocaleDetail.locale}
-              key={availalbleLocaleDetail.locale}
-            />
-          ))}
+          {locales.map((availableLocale) => {
+            const details = localeDetails[availableLocale];
+            return (
+              <SiteLocaleButton
+                englishName={details.englishName}
+                localeName={details.localeName}
+                locale={details.locale}
+                selected={locale === details.locale}
+                key={details.locale}
+              />
+            );
+          })}
         </MenuList>
       </DialogContent>
 

@@ -3,7 +3,7 @@ import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";
 import { useTranslations } from "next-intl";
 
-import { defaultLocale, localeDetails } from "@/i18n/locale";
+import { defaultLocale, localeDetails, locales } from "@/i18n/locale";
 import {
   getExternalGitHubUrl,
   getExternalLinkedInUrl,
@@ -93,19 +93,22 @@ export default function FooterNavigation() {
         <S.FooterColumn>
           <S.FooterHeader>{t("languageTitle")}</S.FooterHeader>
 
-          {Object.values(localeDetails).map((localeDetail) => (
-            <Link
-              variant="footer-link"
-              href="/"
-              locale={localeDetail.locale}
-              key={localeDetail.locale}
-            >
-              {localeDetail.localeName}
-              {localeDetail.locale !== defaultLocale && (
-                <> ({localeDetail.englishName})</>
-              )}
-            </Link>
-          ))}
+          {locales.map((availableLocale) => {
+            const details = localeDetails[availableLocale];
+            return (
+              <Link
+                variant="footer-link"
+                href="/"
+                locale={details.locale}
+                key={details.locale}
+              >
+                {details.localeName}
+                {details.locale !== defaultLocale && (
+                  <> ({details.englishName})</>
+                )}
+              </Link>
+            );
+          })}
         </S.FooterColumn>
       </S.FooterGrid>
     </Container>
