@@ -9,9 +9,9 @@
       "env": [
         "BASHKIM_BASE_HREF",
         "GOOGLE_ANALYTICS_ENABLED",
-        "GOOGLE_ANALYTICS_MEASUREMENT_ID",
-        "PRISMICIO_ACCESS_TOKEN"
-      ]
+        "GOOGLE_ANALYTICS_MEASUREMENT_ID"
+      ],
+      "passThroughEnv": ["PRISMICIO_ACCESS_TOKEN"]
     },
 
     "test": {

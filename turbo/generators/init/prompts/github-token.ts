@@ -7,7 +7,7 @@ const githubTokenSchema = z.string().startsWith("github_pat_");
 
 export async function githubTokenPrompt() {
   const value = await password({
-    message: "What is the GitHub Token?",
+    message: "What is the GitHub token?",
     validate: zodValidator(githubTokenSchema),
   });
 

@@ -4,7 +4,8 @@
   "tasks": {
     "codegen": {
       "inputs": ["$TURBO_DEFAULT$", ".env*", "../../.env*"],
-      "env": ["GITHUB_ENDPOINT", "GITHUB_TOKEN"],
+      "env": ["GITHUB_ENDPOINT"],
+      "passThroughEnv": ["GITHUB_TOKEN"],
       "outputs": ["src/github/gql/**"]
     },
     "compile": {
