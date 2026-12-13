@@ -77,14 +77,18 @@ function walkAst(elements: Array<MessageFormatElement>): string {
           return `{${el.value}}`;
         case TYPE.number:
         case TYPE.date:
-        case TYPE.time:
-          return `{${el.value}, ${
-            el.type === TYPE.number
-              ? "number"
-              : el.type === TYPE.date
-                ? "date"
-                : "time"
-          }${el.style ? `, ${el.style}` : ""}}`;
+        case TYPE.time: {
+          let formatType: string;
+          if (el.type === TYPE.number) {
+            formatType = "number";
+          } else if (el.type === TYPE.date) {
+            formatType = "date";
+          } else {
+            formatType = "time";
+          }
+          const style = el.style ? `, ${el.style}` : "";
+          return `{${el.value}, ${formatType}${style}}`;
+        }
         case TYPE.plural:
         case TYPE.select: {
           const prefix =
