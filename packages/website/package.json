@@ -43,7 +43,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "16.4.5",
+    "@next/eslint-plugin-next": "16.5.0",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@types/negotiator": "^0.6.4",
