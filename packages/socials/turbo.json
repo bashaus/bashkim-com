@@ -4,8 +4,13 @@
   "tasks": {
     "codegen": {
       "inputs": ["$TURBO_DEFAULT$", ".env*", "../../.env*"],
-      "env": ["GITHUB_ENDPOINT"],
-      "passThroughEnv": ["GITHUB_TOKEN"],
+      "env": [
+        "GITHUB_ENDPOINT",
+        "GITHUB_APP_ID",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_INSTALLATION_ID"
+      ],
+      "passThroughEnv": ["GITHUB_PRIVATE_KEY", "GITHUB_TOKEN"],
       "outputs": ["src/github/gql/**"]
     },
     "compile": {
