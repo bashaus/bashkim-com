@@ -28,7 +28,6 @@ export default function SocialsDrawerView({
       slotProps={{
         transition: {
           appear: true,
-          onExited: handleExited,
         },
       }}
       onTransitionExited={handleExited}
