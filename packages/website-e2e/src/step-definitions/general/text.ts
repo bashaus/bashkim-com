@@ -15,3 +15,16 @@ Then(
     }
   },
 );
+
+Then(
+  "the user should {visibility} the text {string}",
+  async function (this: E2EWorld, ensureVisible: boolean, text: string) {
+    const element = this.page.getByText(text, { exact: true });
+
+    if (ensureVisible) {
+      await expect(element).toBeVisible();
+    } else {
+      await expect(element).not.toBeAttached();
+    }
+  },
+);
