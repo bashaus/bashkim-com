@@ -28,3 +28,10 @@ Then(
     }
   },
 );
+
+Then(
+  "the text {string} should appear {number} times",
+  async function (this: E2EWorld, text: string, count: number) {
+    await expect(this.page.getByText(text, { exact: true })).toHaveCount(count);
+  },
+);
