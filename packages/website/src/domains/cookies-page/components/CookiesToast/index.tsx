@@ -4,13 +4,28 @@ import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
+import type { MouseEvent } from "react";
 import { ToastContentProps } from "react-toastify";
 
+import { setCookiesAccepted } from "@/domains/cookies-page/actions/set-cookies-accepted";
 import CookiesVector from "@/domains/cookies-page/assets/cookies.svg";
 
 export type CookiesToastProps = Readonly<ToastContentProps>;
 
 export default function CookiesToast({ closeToast }: CookiesToastProps) {
+  async function handleClose() {
+    await setCookiesAccepted();
+    closeToast();
+  }
+
+  async function handlePolicyClick(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    const href = event.currentTarget.href;
+    await setCookiesAccepted();
+    closeToast();
+    window.location.assign(href);
+  }
+
   return (
     <Card elevation={0} sx={{ maxWidth: 500, width: "100%" }}>
       <CardHeader
@@ -30,16 +45,20 @@ export default function CookiesToast({ closeToast }: CookiesToastProps) {
           </Box>
         }
         action={
-          <IconButton onClick={closeToast} size="small">
+          <IconButton
+            aria-label="Close cookies notice"
+            onClick={handleClose}
+            size="small"
+          >
             <Close />
           </IconButton>
         }
         title="This website uses cookies"
-        slotProps={{ title: { variant: "subtitle1" } }}
+        slotProps={{ title: { variant: "subtitle1", component: "h2" } }}
         subheader={
           <>
             To provide core functionality and the best possible experience.{" "}
-            <Link href="/cookies" onClick={closeToast}>
+            <Link href="/cookies" onClick={handlePolicyClick}>
               Cookie&nbsp;policy
             </Link>
             .
