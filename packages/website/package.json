@@ -50,7 +50,7 @@
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@types/negotiator": "^0.6.4",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.4",
     "@vitejs/plugin-react": "6.0.1",
     "@vitest/coverage-v8": "^5.1.0",

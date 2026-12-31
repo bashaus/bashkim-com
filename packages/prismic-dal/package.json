@@ -33,7 +33,7 @@
     "@parcel/watcher": "^2.6.0",
     "@prismicio/client": "^7.23.0",
     "@types/lodash.isplainobject": "^4.0.9",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "dotenv": "^18.0.9",
     "utility-types": "^3.11.0"
   }

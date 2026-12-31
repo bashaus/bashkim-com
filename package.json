@@ -42,7 +42,7 @@
     "@bashkim-com/eslint": "*",
     "@swc/core": "^1.16.22",
     "@turbo/gen": "^2.11.10",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "npm-check-updates": "^23.1.1",
