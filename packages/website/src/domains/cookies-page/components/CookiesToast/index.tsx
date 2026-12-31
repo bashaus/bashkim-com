@@ -37,7 +37,7 @@ export default function CookiesToast({ closeToast }: CookiesToastProps) {
         }
         action={
           <IconButton
-            aria-label="Close"
+            aria-label="Close cookies notice"
             onClick={() => void acceptCookies()}
             size="small"
           >

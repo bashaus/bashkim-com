@@ -8,6 +8,6 @@ Feature: Cookies Notice
 
   Scenario: Accepting the cookies notice hides it after reload
     Then the user should see the text "This website uses cookies"
-    When the user closes the cookies notice
+    When the user closes the toast
     And the user reloads the page
     Then the user should not see the text "This website uses cookies"
