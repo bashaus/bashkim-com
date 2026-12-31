@@ -1,5 +1,6 @@
-import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+
+import { useRouter } from "@/i18n/navigation";
 
 export const useSocialsDrawerViewModel = () => {
   const [open, setOpen] = useState(true);
