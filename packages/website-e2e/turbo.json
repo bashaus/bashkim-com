@@ -1,0 +1,14 @@
+{
+  "$schema": "https://v2-11-14.turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test:e2e": {
+      "env": [
+        "PLAYWRIGHT_BASE_URL",
+        "PLAYWRIGHT_BROWSER",
+        "PLAYWRIGHT_HEADLESS",
+        "VERCEL_AUTOMATION_BYPASS_SECRET"
+      ]
+    }
+  }
+}
