@@ -11,7 +11,7 @@ export default function FooterCopyright() {
   const t = useTranslations("FooterCopyright");
 
   return (
-    <Container aria-label="Copyright, Two-Thousand-and-Eight to Two-Thousand-and-Twenty-Five, Bashkim Isai. All rights reserved.">
+    <Container aria-label="Copyright, Two-Thousand-and-Eight to Two-Thousand-and-Twenty-Seven, Bashkim Isai. All rights reserved.">
       <Stack direction="row" sx={{ alignItems: "center" }}>
         <Box sx={{ flex: 1 }}>
           <Typography aria-hidden="true" sx={{ fontSize: "smaller" }}>
@@ -20,8 +20,8 @@ export default function FooterCopyright() {
               <time dateTime="2008">MMVIII</time>
             </Tooltip>
             -
-            <Tooltip title="2026" arrow>
-              <time dateTime="2026">MMXXVI</time>
+            <Tooltip title="2027" arrow>
+              <time dateTime="2027">MMXXVII</time>
             </Tooltip>
             , Bashkim&nbsp;Isai.
           </Typography>
