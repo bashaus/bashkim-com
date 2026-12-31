@@ -11,6 +11,7 @@ This directory contains topic-based engineering guidance for contributors and co
 ## UI components
 
 - [Design System Storybook](design-system/storybook.md): Storybook workflow and the required stories for Design System components.
+- [React-Toastify](ui/react-toastify.md): toast setup, lifecycle, accessibility, and E2E targeting.
 
 ## Frameworks
 

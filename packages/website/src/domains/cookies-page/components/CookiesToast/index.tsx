@@ -54,7 +54,7 @@ export default function CookiesToast({ closeToast }: CookiesToastProps) {
           </IconButton>
         }
         title="This website uses cookies"
-        slotProps={{ title: { variant: "subtitle1" } }}
+        slotProps={{ title: { variant: "subtitle1", component: "h2" } }}
         subheader={
           <>
             To provide core functionality and the best possible experience.{" "}
