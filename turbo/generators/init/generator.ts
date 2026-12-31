@@ -7,7 +7,7 @@ import { websiteE2EAction } from "./actions/website-e2e-action";
 import { websiteI18NAction } from "./actions/website-i18n-action";
 import { baseHrefPrompt } from "./prompts/base-href";
 import { crowdinTokenPrompt } from "./prompts/crowdin-token";
-import { githubTokenPrompt } from "./prompts/github-token";
+import { githubPrivateKeyPrompt } from "./prompts/github-private-key";
 import { mswEnabledPrompt } from "./prompts/msw-enabled";
 import { playwrightHeadlessPrompt } from "./prompts/playwright-headless";
 import { prismicioAccessTokenPrompt } from "./prompts/prismicio-access-token";
@@ -19,7 +19,7 @@ export default function initGenerator(plop: PlopTypes.NodePlopAPI): void {
     prompts: async () => ({
       ...(await baseHrefPrompt()),
       ...(await crowdinTokenPrompt()),
-      ...(await githubTokenPrompt()),
+      ...(await githubPrivateKeyPrompt()),
       ...(await prismicioAccessTokenPrompt()),
       ...(await mswEnabledPrompt()),
       ...(await playwrightHeadlessPrompt()),
