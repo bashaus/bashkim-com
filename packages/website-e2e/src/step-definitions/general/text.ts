@@ -17,21 +17,22 @@ Then(
 );
 
 Then(
-  "the user should {visibility} the text {string}",
-  async function (this: E2EWorld, ensureVisible: boolean, text: string) {
+  "the user should {visibility} the text {text} exactly {number} times",
+  async function (
+    this: E2EWorld,
+    ensureVisible: boolean,
+    text: string,
+    count: number,
+  ) {
     const element = this.page.getByText(text, { exact: true });
+    await expect(element).toHaveCount(count);
 
     if (ensureVisible) {
-      await expect(element).toBeVisible();
+      for (let index = 0; index < count; index += 1) {
+        await expect(element.nth(index)).toBeVisible();
+      }
     } else {
       await expect(element).not.toBeAttached();
     }
-  },
-);
-
-Then(
-  "the text {string} should appear {number} times",
-  async function (this: E2EWorld, text: string, count: number) {
-    await expect(this.page.getByText(text, { exact: true })).toHaveCount(count);
   },
 );
