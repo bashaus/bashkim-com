@@ -7,18 +7,23 @@ import CookiesToast from "@/domains/cookies-page/components/CookiesToast";
 
 export function useCookiesToast() {
   useEffect(() => {
+    const controller = new AbortController();
+
     (async () => {
       const isCookiesAccepted = await getCookiesAccepted();
-      if (isCookiesAccepted) {
-        return;
-      }
+      if (controller.signal.aborted || isCookiesAccepted) return;
 
       toast(CookiesToast, {
+        toastId: "cookies-notice",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
         onClose: () => {
           setCookiesAccepted();
         },
-        autoClose: false,
       });
     })();
-  });
+
+    return () => controller.abort();
+  }, []);
 }
