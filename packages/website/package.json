@@ -8,6 +8,9 @@
     "start": "next start",
     "test": "vitest run"
   },
+  "overrides": {
+    "@types/react": "19.3.4"
+  },
   "dependencies": {
     "@apollo/client": "^4.1.7",
     "@bashkim-com/design-system": "*",
@@ -22,7 +25,7 @@
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
     "@mui/material-nextjs": "^9.5.0",
-    "@next/third-parties": "16.4.5",
+    "@next/third-parties": "16.5.3",
     "@prismicio/client": "^7.23.0",
     "@prismicio/next": "^2.0.1",
     "@vercel/functions": "^3.11.0",
@@ -31,7 +34,7 @@
     "motion": "^14.10.0",
     "msw": "^3.0.4",
     "negotiator": "^1.1.0",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "next-intl": "^4.15.1",
     "path-to-regexp": "^9.0.0",
     "react": "19.3.1",
@@ -43,12 +46,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "16.4.5",
+    "@next/eslint-plugin-next": "16.5.3",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@types/negotiator": "^0.6.4",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "19.3.4",
     "@vitejs/plugin-react": "6.0.1",
     "@vitest/coverage-v8": "^5.1.0",
     "jsdom": "^29.0.1",
